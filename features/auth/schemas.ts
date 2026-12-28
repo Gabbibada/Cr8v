@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { legal } from "@/lib/config/legal";
 import { emailSchema } from "@/lib/email-address";
 
 export const signInSchema = z.object({
@@ -19,6 +20,7 @@ export const signUpSchema = z.object({
   displayName: z.string().trim().min(1, "Enter your name").max(80, "Name must be 80 characters or fewer"),
   email: emailSchema,
   password: newPassword,
+  agree: z.literal("on", `Confirm you're ${legal.minimumAge} or over and agree to the Terms`),
 });
 
 export const resetRequestSchema = z.object({ email: emailSchema });

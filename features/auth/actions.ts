@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { publicEnv } from "@/lib/env";
+import { legal } from "@/lib/config/legal";
 import { createClient } from "@/lib/supabase/server";
 import {
   accountTypeSchema,
@@ -16,10 +17,10 @@ import {
 
 export type AuthFormState = {
   error?: string;
-  fieldErrors?: Partial<Record<"accountType" | "displayName" | "email" | "password", string>>;
+  fieldErrors?: Partial<Record<"accountType" | "displayName" | "email" | "password" | "agree", string>>;
   message?: string;
   // Echoed back so the form keeps what was typed. Never includes the password.
-  values?: { accountType?: string; displayName?: string; email?: string };
+  values?: { accountType?: string; displayName?: string; email?: string; agree?: boolean };
 };
 
 function keptValues(formData: FormData): AuthFormState["values"] {
@@ -27,6 +28,7 @@ function keptValues(formData: FormData): AuthFormState["values"] {
     accountType: String(formData.get("accountType") ?? ""),
     displayName: String(formData.get("displayName") ?? ""),
     email: String(formData.get("email") ?? ""),
+    agree: formData.get("agree") === "on",
   };
 }
 
@@ -86,7 +88,8 @@ export async function signUp(_prev: AuthFormState, formData: FormData): Promise<
     email,
     password,
     options: {
-      data: { display_name: displayName, account_type: accountType },
+      // The account's creation date says when they agreed.
+      data: { display_name: displayName, account_type: accountType, terms_version: legal.version },
       emailRedirectTo: emailRedirectTo(next),
     },
   });

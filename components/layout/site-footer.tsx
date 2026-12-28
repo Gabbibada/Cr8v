@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { brand } from "@/lib/config/brand";
+import { legal } from "@/lib/config/legal";
 import { Logo } from "./logo";
 
 type FooterLink = { label: string; href?: string; badge?: "New" | "Soon" };
@@ -27,8 +28,8 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
     links: [
       { label: "About", href: "/about" },
       { label: "Trust & safety", href: "/trust" },
-      { label: "Privacy", badge: "Soon" },
-      { label: "Terms", badge: "Soon" },
+      { label: "Privacy", href: "/privacy" },
+      { label: "Terms", href: "/terms" },
     ],
   },
 ];
@@ -75,7 +76,10 @@ export function SiteFooter() {
             </div>
           ))}
         </div>
-        <p className="text-muted-foreground text-xs md:col-span-2">© {brand.name}. Photos from Unsplash.</p>
+        <p className="text-muted-foreground max-w-3xl text-xs md:col-span-2">
+          © {brand.name}. Photos from Unsplash. {brand.name} is run by {legal.company}, registered in{" "}
+          {legal.registeredIn} (company number {legal.companyNumber}). Registered office: {legal.address}.
+        </p>
       </div>
     </footer>
   );
