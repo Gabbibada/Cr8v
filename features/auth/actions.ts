@@ -66,6 +66,7 @@ export async function signIn(_prev: AuthFormState, formData: FormData): Promise<
     }
     return { message: `Your email isn't confirmed yet, so we've sent a new link to ${email}. Use the latest one.` };
   }
+  if (error?.code === "user_banned") return { error: "This account is suspended.", values };
   if (error) {
     return { error: "That email and password don't match. Check them and try again.", values };
   }

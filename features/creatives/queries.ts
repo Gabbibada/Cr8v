@@ -52,9 +52,10 @@ export async function getPendingCreatives() {
   const { data, error } = await supabase
     .from("creative_profiles")
     .select(
-      "user_id, about, services, location, video_url, submitted_at, profile:profiles!creative_profiles_user_id_fkey(display_name)",
+      "user_id, about, services, location, video_url, submitted_at, profile:profiles!creative_profiles_user_id_fkey!inner(display_name, suspended_at)",
     )
     .eq("status", "pending")
+    .is("profile.suspended_at", null)
     .order("submitted_at", { ascending: true })
     .limit(50);
   if (error) throw new Error("Couldn't load profiles to review", { cause: error });

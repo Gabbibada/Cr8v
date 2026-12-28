@@ -51,6 +51,8 @@ Node 24 (`nvm use`). Docker must be running for the local database.
 - **Email:** send only through `lib/email.ts`, inside `after()`, on top of an in-app notification. It
   does nothing unless `RESEND_API_KEY` and `EMAIL_FROM` are set (Production only on Vercel). Sign-up
   emails are sent by Supabase; the hosted copy of `supabase/templates/` is pasted into its dashboard.
+- **Admin:** every page under `app/admin` calls `requireAdmin` inside `<Suspense>`. Users are listed only
+  through `admin_users()`. Anything that shows or acts for a person must respect `profiles.suspended_at`.
 - **Uploads** go from the browser straight to Supabase Storage, limited by bucket settings and policies.
 - **No money moves through the app.** See the launch model above.
 
