@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Check, Clock, Sparkles } from "lucide-react";
+import { ArrowUpRight, Check, Clock, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { CurrentUser } from "@/lib/auth";
 import { cn } from "cn";
@@ -84,6 +84,11 @@ export async function ApprovedDashboard({ user, profile }: { user: CurrentUser; 
       </Panel>
       <Panel title="About you">
         <ProfileSummary {...profile} />
+        <Button variant="outline" className="w-fit" asChild>
+          <Link href={`/creatives/${user.id}`}>
+            View public profile <ArrowUpRight data-icon="inline-end" />
+          </Link>
+        </Button>
       </Panel>
       <section className="bg-pop-ink flex flex-col gap-4 rounded-[1.75rem] p-6 text-white sm:p-8">
         <span className="bg-pop-lime text-pop-ink flex size-11 items-center justify-center rounded-2xl">

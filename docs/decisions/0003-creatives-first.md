@@ -19,7 +19,7 @@ Date: 2026-12-28 · Status: accepted
 - Photos: 10 at most, 5 MB each, enforced by storage rules as well as the page. The browser redraws
   each photo as a JPEG first, which removes hidden data such as GPS position.
 - Photos have public addresses. Contact details live in their own table and are private to the
-  creative and admins.
+  creative and admins (changed by [0004](0004-public-creatives.md)).
 - Notifications are in the app only, until an email service is set up.
 
 ## Not covered yet

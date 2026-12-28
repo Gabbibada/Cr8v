@@ -6,7 +6,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { chooseAccountType } from "@/features/auth/actions";
 import { AccountTypeChoice } from "@/features/auth/components/account-type-choice";
 import { ProfileForm } from "@/features/creatives/components/profile-form";
-import { getCreativeProfile } from "@/features/creatives/queries";
+import { PhotoManager } from "@/features/creatives/components/photo-manager";
+import { getCreativeProfile, getPhotos } from "@/features/creatives/queries";
 import { getCurrentUser } from "@/lib/auth";
 
 export const metadata: Metadata = { title: "Set up your profile" };
@@ -32,6 +33,8 @@ async function OnboardingContent() {
   const profile = await getCreativeProfile(user.id);
   if (profile && profile.status !== "changes_requested") redirect("/dashboard");
 
+  const photos = profile ? await getPhotos(user.id) : [];
+
   return (
     <div className="grid gap-8">
       <div>
@@ -45,6 +48,15 @@ async function OnboardingContent() {
           <p className="font-semibold">What to change</p>
           <p className="mt-1 break-words whitespace-pre-line">{profile.review_note}</p>
         </div>
+      )}
+      {photos.length > 0 && (
+        <section className="grid gap-3">
+          <h2 className="text-sm font-medium">Your photos</h2>
+          <p className="text-muted-foreground text-sm">
+            Remove any you need to. You can add new ones once you&apos;re approved.
+          </p>
+          <PhotoManager userId={user.id} photos={photos} canAdd={false} />
+        </section>
       )}
       <ProfileForm defaults={profile ?? undefined} />
       {!profile && (

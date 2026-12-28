@@ -8,6 +8,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
   {
     title: "Hire",
     links: [
+      { label: "Find a creative", href: "/creatives", badge: "New" },
       { label: "How it works", href: "/how-it-works" },
       { label: "Categories", href: "/#categories" },
       { label: "Staying safe", href: "/trust" },

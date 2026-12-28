@@ -46,6 +46,8 @@ Node 24 (`nvm use`). Docker must be running for the local database.
   Model choices live in `features/ai/models.ts`.
 - **Creative approval:** `creative_profiles.status` changes only through the `submit_creative_profile`
   and `review_creative_profile` database functions. Admins are set in the database (`is_admin`).
+- **Public data:** visitors read creatives only through the `public_creatives` view. Never add private
+  columns to it. Contact details need a signed-in user (`get_creative_contact`).
 - **Uploads** go from the browser straight to Supabase Storage, limited by bucket settings and policies.
 - **No money moves through the app.** See the launch model above.
 

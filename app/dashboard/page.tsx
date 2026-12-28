@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Palette, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -20,16 +21,14 @@ function ClientDashboard() {
   return (
     <div className="grid gap-4 md:grid-cols-2">
       <section className="bg-card flex min-h-56 flex-col rounded-[1.75rem] border p-6">
-        <div className="flex items-center justify-between">
-          <span className="bg-pop-blue flex size-11 items-center justify-center rounded-2xl text-white">
-            <Search className="size-5" aria-hidden />
-          </span>
-          <span className="text-muted-foreground rounded-full border px-2.5 py-1 text-xs">Coming soon</span>
-        </div>
+        <span className="bg-pop-blue flex size-11 items-center justify-center rounded-2xl text-white">
+          <Search className="size-5" aria-hidden />
+        </span>
         <h2 className="mt-auto pt-8 text-xl font-semibold tracking-tight">Find a creative</h2>
-        <p className="text-muted-foreground mt-1 text-sm">
-          We&apos;re approving our first creatives now. You&apos;ll be able to browse them here.
-        </p>
+        <p className="text-muted-foreground mt-1 text-sm">See their work, then get in touch directly.</p>
+        <Button className="mt-3 w-fit" asChild>
+          <Link href="/creatives">Browse creatives</Link>
+        </Button>
       </section>
       <section className="bg-card flex min-h-56 flex-col rounded-[1.75rem] border p-6">
         <span className="bg-brand text-brand-foreground flex size-11 items-center justify-center rounded-2xl">
