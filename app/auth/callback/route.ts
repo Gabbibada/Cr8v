@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { failedCallbackPath } from "@/features/auth/callback";
 import { safeNextPath } from "@/features/auth/schemas";
 import { createClient } from "@/lib/supabase/server";
 
@@ -14,5 +15,5 @@ export async function GET(request: NextRequest) {
     if (!error) return NextResponse.redirect(`${origin}${next}`);
   }
 
-  return NextResponse.redirect(`${origin}/sign-in?error=link`);
+  return NextResponse.redirect(`${origin}${failedCallbackPath(searchParams)}`);
 }
