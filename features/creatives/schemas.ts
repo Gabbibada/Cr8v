@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { emailSchema } from "@/lib/email-address";
 
 export const CREATIVE_SERVICES = [
   "Graphic design",
@@ -61,6 +62,6 @@ export const contactSchema = z.object({
     .trim()
     .regex(/^(\+?[\d\s()-]{7,30})?$/, "Enter a valid phone number")
     .transform((value) => value || null),
-  email: z.union([z.literal(""), z.email("Enter a valid email address")]).transform((value) => value || null),
+  email: z.union([z.literal(""), emailSchema]).transform((value) => value || null),
   website: link("Enter a full link, like https://yourname.co.uk"),
 });
