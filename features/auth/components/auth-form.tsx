@@ -4,11 +4,11 @@ import { useActionState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { Field } from "@/components/field";
 import { Separator } from "@/components/ui/separator";
 import { brand } from "@/lib/config/brand";
 import { signIn, signInWithGoogle, signUp, type AuthFormState } from "../actions";
+import { AccountTypeChoice } from "./account-type-choice";
 
 const ERROR_MESSAGES: Record<string, string> = {
   link: "That sign-in link is invalid or has expired. Please try again.",
@@ -21,31 +21,6 @@ const NOTICES: Record<string, string> = {
 };
 
 const googleEnabled = process.env.NEXT_PUBLIC_AUTH_GOOGLE_ENABLED === "true";
-
-function Field({
-  id,
-  label,
-  error,
-  ...props
-}: { id: string; label: string; error?: string } & React.ComponentProps<typeof Input>) {
-  return (
-    <div className="grid gap-2">
-      <Label htmlFor={id}>{label}</Label>
-      <Input
-        id={id}
-        name={id}
-        aria-invalid={Boolean(error)}
-        aria-describedby={error ? `${id}-error` : undefined}
-        {...props}
-      />
-      {error && (
-        <p id={`${id}-error`} className="text-destructive text-sm">
-          {error}
-        </p>
-      )}
-    </div>
-  );
-}
 
 export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
   const searchParams = useSearchParams();
@@ -75,7 +50,7 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
         <h1 className="text-display text-4xl sm:text-5xl">{isSignUp ? `Join ${brand.name}` : "Welcome back"}</h1>
         <p className="text-muted-foreground">
           {isSignUp
-            ? "Free for customers and pros. One account lets you hire, work, or both."
+            ? "Free for the launch, whether you're creating or hiring."
             : "Sign in to carry on where you left off."}
         </p>
       </div>
@@ -95,6 +70,14 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
         )}
         <form action={formAction} className="grid gap-4" noValidate>
           <input type="hidden" name="next" value={next} />
+          {isSignUp && (
+            <AccountTypeChoice
+              // Remounts so React's form reset after an action keeps the choice.
+              key={state.values?.accountType}
+              defaultValue={state.values?.accountType || searchParams.get("as")}
+              error={state.fieldErrors?.accountType}
+            />
+          )}
           {isSignUp && (
             <Field
               id="displayName"

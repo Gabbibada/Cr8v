@@ -5,7 +5,10 @@ export const signInSchema = z.object({
   password: z.string().min(1, "Enter your password"),
 });
 
+export const accountTypeSchema = z.enum(["creative", "client"], "Choose how you'll use the site");
+
 export const signUpSchema = z.object({
+  accountType: accountTypeSchema,
   displayName: z.string().trim().min(1, "Enter your name").max(80, "Name must be 80 characters or fewer"),
   email: z.email("Enter a valid email address"),
   password: z

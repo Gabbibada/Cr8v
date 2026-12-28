@@ -296,8 +296,8 @@ There's no fees page at launch, because there are no fees. If that changes, tell
 
 **Sign up**
 - **H1:** Join Cr8v
-- **Sub:** Free for customers and pros.
-- **Role choice:** I want to hire · I want to work · Both
+- **Sub:** Free for the launch, whether you're creating or hiring.
+- **Role choice:** I'm a creative · I want to hire a creative
 - **Buttons:** Continue with Google · Continue with Apple · Sign up with email
 - **Consent line:** By joining, you agree to our Terms and Privacy policy.
 

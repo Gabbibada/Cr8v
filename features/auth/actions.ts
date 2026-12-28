@@ -1,20 +1,23 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { getCurrentUser } from "@/lib/auth";
 import { publicEnv } from "@/lib/env";
 import { createClient } from "@/lib/supabase/server";
-import { safeNextPath, signInSchema, signUpSchema } from "./schemas";
+import { accountTypeSchema, safeNextPath, signInSchema, signUpSchema } from "./schemas";
 
 export type AuthFormState = {
   error?: string;
-  fieldErrors?: Partial<Record<"displayName" | "email" | "password", string>>;
+  fieldErrors?: Partial<Record<"accountType" | "displayName" | "email" | "password", string>>;
   message?: string;
   // Echoed back so the form keeps what was typed. Never includes the password.
-  values?: { displayName?: string; email?: string };
+  values?: { accountType?: string; displayName?: string; email?: string };
 };
 
 function keptValues(formData: FormData): AuthFormState["values"] {
   return {
+    accountType: String(formData.get("accountType") ?? ""),
     displayName: String(formData.get("displayName") ?? ""),
     email: String(formData.get("email") ?? ""),
   };
@@ -68,14 +71,14 @@ export async function signUp(_prev: AuthFormState, formData: FormData): Promise<
   const parsed = signUpSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return { fieldErrors: firstErrors(parsed.error.issues), values };
 
-  const { displayName, email, password } = parsed.data;
+  const { accountType, displayName, email, password } = parsed.data;
   const next = safeNextPath(formData.get("next"));
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
     options: {
-      data: { display_name: displayName },
+      data: { display_name: displayName, account_type: accountType },
       emailRedirectTo: emailRedirectTo(next),
     },
   });
@@ -93,6 +96,20 @@ export async function signUp(_prev: AuthFormState, formData: FormData): Promise<
   }
 
   redirect(next);
+}
+
+// For people who haven't chosen yet (OAuth, older accounts) or picked the wrong one.
+export async function chooseAccountType(formData: FormData) {
+  const user = await getCurrentUser();
+  if (!user) redirect("/sign-in?next=/onboarding");
+
+  const accountType = accountTypeSchema.parse(formData.get("accountType"));
+  const supabase = await createClient();
+  const { error } = await supabase.from("profiles").update({ account_type: accountType }).eq("id", user.id);
+  if (error) throw new Error("Couldn't save the account type", { cause: error });
+
+  revalidatePath("/", "layout");
+  redirect(accountType === "creative" ? "/onboarding" : "/dashboard");
 }
 
 export async function signInWithGoogle(formData: FormData) {
