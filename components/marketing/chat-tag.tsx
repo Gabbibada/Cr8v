@@ -1,6 +1,6 @@
 import { cn } from "cn";
 
-// A speech-bubble handle tag, e.g. "@sam.sparks", floated over photos.
+// A speech-bubble tag, e.g. "Logo design", floated over photos.
 export function ChatTag({
   children,
   className,
