@@ -29,6 +29,10 @@ function firstErrors(issues: { path: PropertyKey[]; message: string }[]) {
   return fieldErrors;
 }
 
+function emailRedirectTo(next: string) {
+  return `${publicEnv.NEXT_PUBLIC_SITE_URL}/auth/callback?flow=email&next=${encodeURIComponent(next)}`;
+}
+
 export async function signIn(_prev: AuthFormState, formData: FormData): Promise<AuthFormState> {
   const values = keptValues(formData);
   const parsed = signInSchema.safeParse(Object.fromEntries(formData));
@@ -36,6 +40,22 @@ export async function signIn(_prev: AuthFormState, formData: FormData): Promise<
 
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword(parsed.data);
+  // Only returned when the password is right, so it doesn't reveal who has an account.
+  if (error?.code === "email_not_confirmed") {
+    const { email } = parsed.data;
+    const { error: resendError } = await supabase.auth.resend({
+      type: "signup",
+      email,
+      options: { emailRedirectTo: emailRedirectTo(safeNextPath(formData.get("next"))) },
+    });
+    if (resendError) {
+      return {
+        error: "Your email isn't confirmed yet. Use the link we sent you, or try again later for a new one.",
+        values,
+      };
+    }
+    return { message: `Your email isn't confirmed yet, so we've sent a new link to ${email}. Use the latest one.` };
+  }
   if (error) {
     return { error: "That email and password don't match. Check them and try again.", values };
   }
@@ -56,7 +76,7 @@ export async function signUp(_prev: AuthFormState, formData: FormData): Promise<
     password,
     options: {
       data: { display_name: displayName },
-      emailRedirectTo: `${publicEnv.NEXT_PUBLIC_SITE_URL}/auth/callback?next=${encodeURIComponent(next)}`,
+      emailRedirectTo: emailRedirectTo(next),
     },
   });
 

@@ -12,7 +12,12 @@ import { signIn, signInWithGoogle, signUp, type AuthFormState } from "../actions
 
 const ERROR_MESSAGES: Record<string, string> = {
   link: "That sign-in link is invalid or has expired. Please try again.",
+  expired: "That link has expired or was already used. Sign in below, and we'll send a new one if you need it.",
   oauth: "We couldn't sign you in with Google. Please try again.",
+};
+
+const NOTICES: Record<string, string> = {
+  confirmed: "Your email is confirmed. Sign in to continue.",
 };
 
 const googleEnabled = process.env.NEXT_PUBLIC_AUTH_GOOGLE_ENABLED === "true";
@@ -46,6 +51,7 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
   const searchParams = useSearchParams();
   const next = searchParams.get("next") ?? "/dashboard";
   const linkError = ERROR_MESSAGES[searchParams.get("error") ?? ""];
+  const notice = NOTICES[searchParams.get("notice") ?? ""];
   const [state, formAction, pending] = useActionState<AuthFormState, FormData>(
     mode === "sign-in" ? signIn : signUp,
     {},
@@ -116,6 +122,11 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
             error={state.fieldErrors?.password}
             required
           />
+          {notice && !state.error && (
+            <p role="status" className="bg-pop-lime text-pop-ink rounded-xl p-3 text-sm">
+              {notice}
+            </p>
+          )}
           {(state.error ?? linkError) && (
             <p role="alert" className="bg-destructive/10 text-destructive rounded-xl p-3 text-sm">
               {state.error ?? linkError}
