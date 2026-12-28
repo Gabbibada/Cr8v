@@ -14,7 +14,7 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
         <Image src={proImages.hairSalon} alt="" fill sizes="50vw" placeholder="blur" preload className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
         <ChatTag tone="lime" className="top-10 left-10 rotate-[-4deg]">
-          Booked for Saturday, 10am
+          Free for the launch
         </ChatTag>
         <div className="absolute inset-x-0 bottom-0 p-10 text-white">
           <p className="text-display max-w-md text-4xl">Good people, found locally, hired directly.</p>
