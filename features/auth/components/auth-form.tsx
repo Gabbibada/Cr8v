@@ -105,6 +105,14 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
             error={state.fieldErrors?.password}
             required
           />
+          {!isSignUp && (
+            <Link
+              href="/forgot-password"
+              className="text-muted-foreground hover:text-foreground justify-self-start text-sm underline underline-offset-4"
+            >
+              Forgot your password?
+            </Link>
+          )}
           {notice && !state.error && (
             <p role="status" className="bg-pop-lime text-pop-ink rounded-xl p-3 text-sm">
               {notice}
