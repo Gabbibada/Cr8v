@@ -113,7 +113,7 @@ export async function reviewCreative(_prev: FormState, formData: FormData): Prom
 
   after(() => emailUser(userId, decision === "approve" ? { type: "approved" } : { type: "changes", note }));
 
-  revalidatePath("/admin");
+  revalidatePath("/admin", "layout");
   revalidatePath("/creatives", "layout");
   return { saved: true };
 }

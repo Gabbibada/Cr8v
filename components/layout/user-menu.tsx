@@ -50,7 +50,7 @@ export function UserMenu({ displayName, email, avatarUrl, isAdmin }: UserMenuPro
         {isAdmin && (
           <DropdownMenuItem asChild>
             <Link href="/admin">
-              <ShieldCheck /> Approvals
+              <ShieldCheck /> Admin
             </Link>
           </DropdownMenuItem>
         )}

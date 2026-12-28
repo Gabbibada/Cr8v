@@ -209,6 +209,7 @@ export type Database = {
           id: string;
           is_admin: boolean;
           is_provider: boolean;
+          suspended_at: string | null;
           updated_at: string;
         };
         ComputedFields: never;
@@ -220,6 +221,7 @@ export type Database = {
           id: string;
           is_admin?: boolean;
           is_provider?: boolean;
+          suspended_at?: string | null;
           updated_at?: string;
         };
         Update: {
@@ -230,6 +232,7 @@ export type Database = {
           id?: string;
           is_admin?: boolean;
           is_provider?: boolean;
+          suspended_at?: string | null;
           updated_at?: string;
         };
         Relationships: [];
@@ -261,6 +264,22 @@ export type Database = {
       };
     };
     Functions: {
+      admin_users: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          account_type: string;
+          created_at: string;
+          creative_status: string;
+          display_name: string;
+          email: string;
+          email_confirmed: boolean;
+          id: string;
+          is_admin: boolean;
+          last_sign_in_at: string;
+          search_text: string;
+          suspended_at: string;
+        }[];
+      };
       get_creative_contact: {
         Args: { p_creative_id: string };
         Returns: {
@@ -272,6 +291,7 @@ export type Database = {
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_approved_creative: { Args: Record<PropertyKey, never>; Returns: boolean };
       review_creative_profile: { Args: { p_approve: boolean; p_note?: string; p_user_id: string }; Returns: undefined };
+      set_user_suspended: { Args: { p_suspended: boolean; p_user_id: string }; Returns: undefined };
       submit_creative_profile: {
         Args: { p_about: string; p_location: string; p_services: string[] };
         Returns: undefined;

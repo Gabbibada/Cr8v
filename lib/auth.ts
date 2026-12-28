@@ -29,10 +29,11 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("display_name, avatar_url, account_type, is_provider, is_admin")
+    .select("display_name, avatar_url, account_type, is_provider, is_admin, suspended_at")
     .eq("id", claims.sub)
     .single();
-  if (!profile) return null;
+  // A suspended person may still hold a session that hasn't run out.
+  if (!profile || profile.suspended_at) return null;
 
   return {
     id: claims.sub,
