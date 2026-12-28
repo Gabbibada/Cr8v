@@ -245,6 +245,11 @@ otp_expiry = 3600
 # admin_email = "admin@email.com"
 # sender_name = "Admin"
 
+# The hosted project keeps its own copy: paste changes into Authentication > Emails.
+[auth.email.template.confirmation]
+subject = "Confirm your email for Cr8v"
+content_path = "./supabase/templates/confirmation.html"
+
 # Uncomment to customize email template
 # [auth.email.template.invite]
 # subject = "You have been invited"

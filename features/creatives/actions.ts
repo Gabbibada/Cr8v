@@ -2,7 +2,9 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { z } from "zod";
+import { emailAdmins, emailUser } from "@/features/notifications/send";
 import { getCurrentUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { contactSchema, creativeProfileSchema, videoSchema } from "./schemas";
@@ -24,7 +26,7 @@ async function requireUser() {
 }
 
 export async function submitCreativeProfile(_prev: FormState, formData: FormData): Promise<FormState> {
-  await requireUser();
+  const user = await requireUser();
   const parsed = creativeProfileSchema.safeParse({
     about: formData.get("about"),
     services: [...formData.getAll("services"), formData.get("otherService")].filter(Boolean),
@@ -40,6 +42,7 @@ export async function submitCreativeProfile(_prev: FormState, formData: FormData
   });
   // P0001 means it's already been submitted, so the dashboard is the right place anyway.
   if (error && error.code !== "P0001") return { error: TRY_AGAIN };
+  if (!error) after(() => emailAdmins({ type: "submitted", name: user.displayName }));
 
   revalidatePath("/dashboard");
   redirect("/dashboard");
@@ -107,6 +110,8 @@ export async function reviewCreative(_prev: FormState, formData: FormData): Prom
   if (error) {
     return { error: error.code === "P0001" ? "This profile has already been reviewed. Refresh the page." : TRY_AGAIN };
   }
+
+  after(() => emailUser(userId, decision === "approve" ? { type: "approved" } : { type: "changes", note }));
 
   revalidatePath("/admin");
   revalidatePath("/creatives", "layout");

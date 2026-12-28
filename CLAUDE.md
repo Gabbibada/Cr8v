@@ -48,6 +48,9 @@ Node 24 (`nvm use`). Docker must be running for the local database.
   and `review_creative_profile` database functions. Admins are set in the database (`is_admin`).
 - **Public data:** visitors read creatives only through the `public_creatives` view. Never add private
   columns to it. Contact details need a signed-in user (`get_creative_contact`).
+- **Email:** send only through `lib/email.ts`, inside `after()`, on top of an in-app notification. It
+  does nothing unless `RESEND_API_KEY` and `EMAIL_FROM` are set (Production only on Vercel). Sign-up
+  emails are sent by Supabase; the hosted copy of `supabase/templates/` is pasted into its dashboard.
 - **Uploads** go from the browser straight to Supabase Storage, limited by bucket settings and policies.
 - **No money moves through the app.** See the launch model above.
 
