@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/marketing/page-hero";
 import { Reveal } from "@/components/marketing/reveal";
@@ -8,44 +9,46 @@ import { Reveal } from "@/components/marketing/reveal";
 export const metadata: Metadata = {
   title: "How it works",
   description:
-    "Book a slot, choose a package or post a job for quotes, then deal with your pro directly. Free for the launch.",
+    "Browse creatives, see their work, then get in touch and agree the price between you. Free for the launch.",
 };
 
 const STEPS = [
   {
-    title: "Tell us what you need.",
-    body: "Describe the job in your own words and add a photo or two. Our job assistant turns it into a clear brief and asks anything a pro would want to know.",
+    title: "Find someone you like.",
+    body: "Search creatives by what they do and where they are. Look through their photos and videos. You don't need an account to browse.",
   },
   {
-    title: "Choose your pro.",
-    body: "Book a slot, buy a package, or compare quotes side by side. See reviews, portfolios and verified badges before you decide.",
+    title: "Get in touch.",
+    body: "Join free to see the contact details a creative has shared. Then call, email or visit their website, and tell them what you need.",
   },
   {
     title: "Agree the details.",
-    body: "Settle the price, the dates and how you'll pay with your pro. You pay them directly: we don't handle the money or take a cut.",
+    body: "Settle the price, the dates, what's included and how you'll pay. Get it in writing before any work starts.",
   },
   {
-    title: "Confirm and review.",
-    body: "When the work's done, you both confirm it. Then you each leave a review.",
+    title: "Pay them directly.",
+    body: "Pay in the way you've both agreed, and get a receipt. We don't handle the money or take a cut, so we can't refund or recover it.",
   },
 ];
 
 const GOOD_TO_KNOW = [
   {
-    title: "Questions before you hire",
-    body: "Pros can ask about your job, and your answers are shared with everyone quoting, so you only explain once.",
+    title: "Creatives first",
+    body: "We're starting with creative work, like photography, design, video, styling and music. Trades, home services and other pros are coming soon.",
   },
   {
-    title: "Want a different price?",
-    body: "Ask for a revised quote with a short note, and the pro can send you an updated one.",
+    title: "What we check",
+    body: "We read each profile before it first goes public. We don't check identity, qualifications or insurance, so ask about anything that matters for your job.",
   },
   {
-    title: "On the day",
-    body: "Once you've hired, you'll both see each other's phone number for things like parking or running late.",
+    title: "Job posts and quotes",
+    body: "Describe your job once, then compare quotes side by side.",
+    soon: true,
   },
   {
-    title: "Price guidance",
-    body: "When you post a job, we show a rough price range for that kind of work in your area. It's a guide only: the pros will price your actual job.",
+    title: "Bookings, packages and reviews",
+    body: "Book a slot, choose a ready-made package, and review each other when the work's done.",
+    soon: true,
   },
 ];
 
@@ -55,11 +58,11 @@ export default function HowItWorksPage() {
       <PageHero
         eyebrow={
           <>
-            Book · Buy · <span className="text-brand">Brief</span>
+            Browse · Contact · <span className="text-brand">Agree</span>
           </>
         }
         title="Hiring, sorted in four steps."
-        lead="Whether it's a 30-minute trim or a three-month extension, it works the same way."
+        lead="Whether it's a one-hour photo shoot or a whole new brand, it works the same way."
       />
 
       <section className="w-full px-4 py-12 sm:px-6 lg:px-10">
@@ -79,9 +82,12 @@ export default function HowItWorksPage() {
           <h2 className="text-display text-4xl sm:text-5xl">Good to know.</h2>
         </Reveal>
         <dl className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
-          {GOOD_TO_KNOW.map(({ title, body }, i) => (
+          {GOOD_TO_KNOW.map(({ title, body, soon }, i) => (
             <Reveal key={title} delay={i * 80} className="border-t pt-6">
-              <dt className="font-semibold">{title}</dt>
+              <dt className="flex flex-wrap items-center gap-2 font-semibold">
+                {title}
+                {soon && <Badge variant="secondary">Coming soon</Badge>}
+              </dt>
               <dd className="text-muted-foreground mt-2">{body}</dd>
             </Reveal>
           ))}
@@ -90,13 +96,13 @@ export default function HowItWorksPage() {
 
       <section className="w-full px-4 pt-8 pb-24 text-center sm:px-6 lg:px-10">
         <Reveal>
-          <h2 className="text-display text-4xl sm:text-5xl">Got a job in mind?</h2>
+          <h2 className="text-display text-4xl sm:text-5xl">Got a project in mind?</h2>
           <p className="text-muted-foreground mx-auto mt-4 max-w-md text-lg">
-            It&apos;s free to post, and there&apos;s no obligation to hire.
+            It&apos;s free to browse, and there&apos;s no obligation to hire.
           </p>
           <Button size="lg" className="mt-8" asChild>
-            <Link href="/sign-up">
-              Get started <ArrowRight data-icon="inline-end" />
+            <Link href="/creatives">
+              Find a creative <ArrowRight data-icon="inline-end" />
             </Link>
           </Button>
         </Reveal>

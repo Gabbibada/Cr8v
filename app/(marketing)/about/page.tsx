@@ -8,7 +8,7 @@ import { brand } from "@/lib/config/brand";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `${brand.name} puts every kind of skilled work in one place: trades, stylists, makers and creatives.`,
+  description: `${brand.name} is a UK marketplace where clients meet creatives. Trades, home services and other pros are coming soon.`,
 };
 
 export default function AboutPage() {
@@ -17,7 +17,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow={`About ${brand.name}`}
         title="Built for people who make things happen."
-        lead="One place to meet, one account, and one reputation that follows a pro from job to job."
+        lead="A place for clients to meet creatives, with every other kind of skilled work coming soon."
       />
 
       <section className="mx-auto grid max-w-3xl gap-6 px-4 py-12 text-lg sm:px-6">
@@ -26,16 +26,17 @@ export default function AboutPage() {
           that&apos;s four or five different apps, each with its own account, its own rules and its own reviews.
         </Reveal>
         <Reveal as="p" delay={80}>
-          {brand.name} puts every kind of skilled work in one place: the trades, the stylists, the makers and the
-          creatives. One account, and one reputation that follows a pro from job to job.
+          We&apos;re building {brand.name} to bring every kind of skilled work into one place, with one account.
+          We&apos;ve started with creatives: photographers, designers, stylists, musicians and more. Trades, home
+          services and other pros are coming soon.
         </Reveal>
         <Reveal as="p" delay={120}>
-          It&apos;s free for the launch, for customers and for pros. We introduce you, then you agree the price and pay
-          each other directly.
+          It&apos;s free for the launch, for clients and for creatives. You find each other here, then you agree the
+          price and pay each other directly.
         </Reveal>
         <Reveal as="p" delay={160}>
           We&apos;re starting in Doncaster, Sheffield and Manchester, with remote work open across the UK. We&apos;re
-          signing pros up first, so when you post a job, there&apos;s someone great ready to quote.
+          signing creatives up first, so there&apos;s great work to see when clients start looking.
         </Reveal>
       </section>
 
@@ -55,7 +56,7 @@ export default function AboutPage() {
               </Link>
             </Button>
             <Button size="lg" variant="outline" className="bg-card" asChild>
-              <Link href="/pros">I&apos;m a pro</Link>
+              <Link href="/pros">I&apos;m a creative</Link>
             </Button>
           </div>
         </Reveal>

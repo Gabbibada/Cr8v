@@ -3,9 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import Image, { type StaticImageData } from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
-type Category = { name: string; examples: string; image: StaticImageData };
+type Category = { name: string; examples: string; image: StaticImageData; soon?: boolean };
 
 // Horizontally scrolling category cards with arrow buttons and a progress bar.
 export function CategoryCarousel({ categories }: { categories: Category[] }) {
@@ -41,7 +42,7 @@ export function CategoryCarousel({ categories }: { categories: Category[] }) {
         className="-mx-4 flex snap-x snap-mandatory [scrollbar-width:none] gap-4 overflow-x-auto scroll-smooth px-4 pb-2 sm:-mx-6 sm:px-6 lg:-mx-10 lg:px-10 [&::-webkit-scrollbar]:hidden"
         aria-label="Categories"
       >
-        {categories.map(({ name, examples, image }) => (
+        {categories.map(({ name, examples, image, soon }) => (
           <li key={name} className="group w-64 shrink-0 snap-start sm:w-72">
             <div className="relative aspect-[4/5] overflow-hidden rounded-3xl">
               <Image
@@ -52,6 +53,11 @@ export function CategoryCarousel({ categories }: { categories: Category[] }) {
                 placeholder="blur"
                 className="object-cover transition-transform duration-700 ease-(--ease-fluid) group-hover:scale-105"
               />
+              {soon && (
+                <Badge variant="secondary" className="absolute top-4 left-4">
+                  Coming soon
+                </Badge>
+              )}
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-5 pt-16 text-white">
                 <div className="text-lg font-semibold tracking-tight">{name}</div>
                 <div className="text-sm text-white/80">{examples}</div>

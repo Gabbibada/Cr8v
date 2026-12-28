@@ -1,9 +1,12 @@
 # Cr8v — website copy
 
-> **Status:** Draft v2 · 28 Dec 2026 · UK English
+> **Status:** Draft v3 · 28 Dec 2026 · UK English
 > **Source of truth for claims:** `docs/BLUEPRINT.md`. Anything marked **[TBC]** depends on a decision that isn't final (launch dates, ID checks). Don't ship those lines until the number is confirmed.
 > **Launch model:** free for the launch, and Cr8v takes no part in payments ([decision 0002](../decisions/0002-free-launch-no-payments.md)). Never promise held, protected or guaranteed payment, or refunds.
-> **Release scope:** written for **MVP 1**. There's no chat at launch, so the copy says "questions", "quote revisions" and "order updates", not "message". Lines marked **[MVP 2]** go live with messaging.
+> **Only claim what's live.** Every present-tense claim on the public site must be true today. A planned feature needs a "Coming soon" label next to it. When a feature ships, update its page and this file in the same pull request.
+> **Live today:** free sign-up as a creative or a client; creative profiles read by an admin before they first go public; public browsing and search; up to 10 photos and a video link; contact details for anyone signed in; admins can take down, suspend or delete.
+> **Not live:** ID, insurance or trade-card checks; badges; reviews; report and block; job posts, quotes, bookings and packages; AI help; every kind of pro except creatives.
+> Sections marked **Not live** below are drafts for later. Don't publish them until the feature exists.
 
 ---
 
@@ -22,6 +25,8 @@
 - Say "pro" (or the trade: electrician, stylist). Never "worker", "tasker" or "freelancer" as the catch-all.
 - Say "free for the launch". Never "free forever" or "no fees, ever".
 - Say "pay your pro directly". Be open that Cr8v doesn't handle the money and can't recover it.
+- Say what we check exactly: we read a profile before it first goes public. Never "trusted", "vetted", "verified" or "safe" about a person.
+- Say "client" and "creative" for what's live now. Keep "pro" for the wider plan.
 - Don't play on "Cr8v = creative" in every line. Once on a page is plenty.
 - Sentence case for headings and buttons.
 
@@ -34,14 +39,14 @@
 **`lib/config/brand.ts` values**
 - `name`: `Cr8v`
 - `tagline`: `Skilled people for every job.`
-- `description`: `Meet trusted tradespeople, stylists and creatives. Compare quotes, choose who's right and deal with them directly. Free for the launch.`
+- `description`: `Find photographers, designers, stylists and other creatives. See their work, contact them and deal with them directly. Free for the launch.`
 
 ---
 
 ## 1. Global
 
 ### Header nav
-- How it works · Categories · For pros · Sign in · **Join**
+- Find a creative · How it works · Categories · For pros · Trust & safety · Sign in · **Join**
 
 ### Footer
 - **Strapline:** Skilled people for every job. On-site in Doncaster, Sheffield and Manchester. Remote work across the UK.
@@ -62,100 +67,100 @@
 Section order matches `app/(marketing)/page.tsx`.
 
 ### Hero
-- **Eyebrow:** Founding Pros wanted · South Yorkshire & Manchester
+- **Eyebrow:** Creatives wanted · South Yorkshire & Manchester
 - **H1:** Skilled people for every job.
-- **Sub:** Trusted tradespeople, stylists and creatives near you. Compare quotes, choose who's right and deal with them directly. Free for the launch.
-- **Primary CTA:** Find a pro
-- **Secondary CTA:** I'm a pro
-- **Floating tags:** `@sam.sparks` · `@leah.styles` · `3 quotes in 2 hours`
-  - Note: "3 quotes in 2 hours" reads as a claim. Keep it clearly illustrative, or swap to "Quotes, not callouts" until we have real data.
+- **Sub:** We're starting with creatives: photographers, designers, stylists and more. See their work, get in touch and deal with them directly. Free for the launch.
+- **Primary CTA:** Find a creative
+- **Secondary CTA:** I'm a creative
+- **Floating tags:** Photo shoots · Logo design · Deal direct
 
-### Search box (when it ships)
-- **Label:** What do you need done?
-- **Placeholder (rotating):** "Fix a dripping tap in Doncaster this weekend" · "Logo for my new café" · "Man with a van, Saturday morning" · "Bridal hair for six, in Sheffield"
-- **Helper:** Describe it in your own words. We'll find the right pros.
+### Three steps to hire
+- **Eyebrow:** Your project, your way
+- **H2:** Three steps to hire. No middleman.
 
-### Three ways to hire
-- **Eyebrow:** Your job, your way
-- **H2:** Three ways to hire. No middleman.
-
-| Mode | Lead | Body |
+| Step | Lead | Body |
 |---|---|---|
-| **Book** | Pick a time, done. | Choose a pro and a free slot at a clear fixed or hourly price. Ideal for cleaning, handyman jobs and haircuts. |
-| **Buy** | Packages, priced up front. | A logo, a product shoot, a website: choose a ready-made package with the price and delivery date shown. |
-| **Brief** | Describe it, compare quotes. | Post your project, get a handful of structured quotes, and choose the pro who fits the job best. |
+| **Browse** | See their work first. | Search by service and location, then look through photos and videos. You don't need an account. |
+| **Contact** | Get in touch directly. | Join free to see the contact details a creative has shared, then tell them what you need. |
+| **Agree** | Settle it between you. | Agree the price, the dates and what's included in writing, then pay them directly. |
+
+- **Coming soon:** Post a job for quotes, book a slot or buy a ready-made package.
 
 ### Categories
-- **Eyebrow:** Eight categories · one account
+- **Eyebrow:** Creatives first · more coming soon
 - **H2:** Every kind of skilled work.
-- **Sub:** From a rewire to a wedding DJ. On-site pros in Doncaster, Sheffield and Manchester; remote work UK-wide.
+- **Sub:** We're open to creatives now, starting in Doncaster, Sheffield and Manchester, with remote work UK-wide. Trades, home services and more will follow.
 
-| Category | Card line |
-|---|---|
-| Building & Trades | Electricians, plumbers, decorators |
-| Home Services | Handymen, cleaners, gardeners |
-| Hair & Beauty | Mobile and salon stylists, barbers |
-| Hire & Transport | Van & driver, small removals |
-| Creative & Design | Photographers, designers, videographers |
-| Digital & Tech | Web design, development, marketing |
-| Artisans & Makers | Bespoke furniture, signwriting |
-| Events & Lifestyle | DJs, caterers, tutors |
+| Category | Card line | Status |
+|---|---|---|
+| Creative & Design | Photographers, designers, videographers | Open |
+| Digital & Tech | Web design, social content, copywriting | Open |
+| Hair & Beauty | Hair, makeup and fashion styling | Open |
+| Artisans & Makers | Art, craft and handmade pieces | Open |
+| Building & Trades | Electricians, plumbers, decorators | Coming soon |
+| Home Services | Handymen, cleaners, gardeners | Coming soon |
+| Hire & Transport | Van & driver, small removals | Coming soon |
+| Events & Lifestyle | DJs, caterers, tutors | Coming soon |
+
+"Open" means it matches the services a creative can choose in `features/creatives/schemas.ts`.
 
 ### Free for the launch
 - **H2:** Free for the launch. For everyone.
-- **Body:** We bring you together, and the rest is between you. Agree the price and pay your pro directly: we don't handle the money or take a cut.
+- **Body:** We bring you together, and the rest is between you. Agree the price and pay each other directly: we don't handle the money or take a cut.
 - **Promise cards:**
-  - **Customers · £0** to post a job or ask for quotes
-  - **Pros · 0%** commission, with no lead fees or subscription · badge: Launch
-  - **Every job · 100%** of the price goes straight to your pro
+  - **Clients · £0** to browse, join and get in touch
+  - **Creatives · 0%** commission, with no lead fees or subscription · badge: Launch
+  - **Every job · 100%** of the price goes straight to your creative
 
-### The "one account" story (new section, optional)
-- **Eyebrow:** One account. Every trade.
+### The "one account" story
+- **Eyebrow:** Coming soon · Every trade
 - **H2:** Opening a café? That's six pros, not six apps.
-- **Body:** A shopfitter, an electrician, a signwriter, a photographer, a web designer and someone to bake the first batch. Find all of them here, with one account and one place to compare them.
+- **Body:** A shopfitter, an electrician, a signwriter, a photographer, a web designer and someone to bake the first batch. We're building one place to find all of them, with one account. Creatives like photographers and web designers can join now. The rest are coming soon.
 
-### For pros
+### For creatives
 - **Image card H2:** Grow your business.
-- **Image card body:** Free for the launch. No commission, no lead fees and no paying to quote.
-- **CTA:** Become a Founding Pro
-- **Panel eyebrow:** Founding Pro offer · limited places
-- **Panel H2:** Everything you need to win work.
+- **Image card body:** Free for the launch. No commission, no lead fees and no subscription.
+- **CTA:** See how it works
+- **Panel eyebrow:** For creatives · join now
+- **Panel H2:** Show your work. Get found.
 - **Benefits:**
-  - A professional profile and portfolio
-  - Quotes, bookings and job details in one place
-  - Verified badges for ID, insurance and trade cards
-  - AI help writing your profile and quotes
+  - A free profile, open for anyone to browse
+  - Up to 10 photos and a link to your videos
+  - Your contact details, shown only to people who sign in
+  - Quotes, bookings and reviews **(Coming soon)**
 - **CTA:** Create a free account
 
-### Closing band (new, optional)
-- **H2:** Got a job in mind?
-- **Body:** Tell us about it in a sentence. It's free, and there's no obligation to hire.
-- **CTAs:** Post a job · Browse pros
+### Closing band
+- **H2:** Got a project in mind?
+- **Body:** Have a look at who's here. It's free to browse, and there's no obligation to hire.
+- **CTAs:** Find a creative · How it works
 
 ---
 
 ## 3. How it works (`/how-it-works`)
 
+- **Eyebrow:** Browse · Contact · Agree
 - **H1:** Hiring, sorted in four steps.
-- **Sub:** Whether it's a 30-minute trim or a three-month extension, it works the same way.
+- **Sub:** Whether it's a one-hour photo shoot or a whole new brand, it works the same way.
 
-1. **Tell us what you need.** Describe the job in your own words and add a photo or two. Our job assistant turns it into a clear brief and asks anything a pro would want to know.
-2. **Choose your pro.** Book a slot, buy a package, or compare quotes side by side. See reviews, portfolios and verified badges before you decide.
-3. **Agree the details.** Settle the price, the dates and how you'll pay with your pro. You pay them directly: we don't handle the money or take a cut.
-4. **Confirm and review.** When the work's done, you both confirm it. Then you each leave a review.
+1. **Find someone you like.** Search creatives by what they do and where they are. Look through their photos and videos. You don't need an account to browse.
+2. **Get in touch.** Join free to see the contact details a creative has shared. Then call, email or visit their website, and tell them what you need.
+3. **Agree the details.** Settle the price, the dates, what's included and how you'll pay. Get it in writing before any work starts.
+4. **Pay them directly.** Pay in the way you've both agreed, and get a receipt. We don't handle the money or take a cut, so we can't refund or recover it.
 
 **Good to know**
-- **Questions before you hire.** Pros can ask about your job, and your answers are shared with everyone quoting, so you only explain once.
-- **Want a different price?** Ask for a revised quote with a short note.
-- **On the day.** Once you've hired, you'll both see each other's phone number for things like parking or running late.
-- **[MVP 2]** Message pros directly, from the first question to the final sign-off.
+- **Creatives first.** We're starting with creative work, like photography, design, video, styling and music. Trades, home services and other pros are coming soon.
+- **What we check.** We read each profile before it first goes public. We don't check identity, qualifications or insurance, so ask about anything that matters for your job.
+- **Job posts and quotes (Coming soon).** Describe your job once, then compare quotes side by side.
+- **Bookings, packages and reviews (Coming soon).** Book a slot, choose a ready-made package, and review each other when the work's done.
 
-**Price guidance**
-> When you post a job, we show a rough price range for that kind of work in your area. It's a guide only, not a quote, so the pros will price your actual job.
+**Closing band:** Got a project in mind? It's free to browse, and there's no obligation to hire. **CTA:** Find a creative
 
 ---
 
 ## 4. Categories
+
+> **Not live.** There are no category pages yet, and none of the checks, reviews, quotes or bookings mentioned here exist.
 
 ### Hub (`/categories`)
 - **H1:** What do you need done?
@@ -199,38 +204,35 @@ Section order matches `app/(marketing)/page.tsx`.
 
 ## 5. For pros (`/pros`)
 
-- **Eyebrow:** For tradespeople, stylists, makers and creatives
-- **H1:** More work. No lead fees.
-- **Sub:** Free for the launch. You don't pay to join, list or quote, and we don't take a cut of what you earn.
-- **CTA:** Become a Founding Pro
+- **Eyebrow:** Creatives first · more coming soon
+- **H1:** Show your work. No lead fees.
+- **Sub:** Free for the launch. You don't pay to join or to be listed, and we don't take a cut of what you earn.
+- **CTA:** Join as a creative
 
 ### Why pros join
-- **No pay-to-quote.** Every job takes a limited number of quotes, ranked by fit, not by who's fastest to the button. No race to the bottom.
-- **Keep all of it.** Customers pay you directly, on the terms you agree. We don't handle the money, and we don't take a cut.
-- **Better briefs.** Our job assistant gets customers to explain the job properly, with photos, so you waste fewer site visits.
-- **Your credentials, front and centre.** Verified badges for ID, insurance and trade cards show customers you're the real deal.
-- **Run your business here.** Quotes, bookings and job details in one dashboard.
-- **Writing help.** Turn a few bullet points into a profile, a service description or a quote.
+- **Your work, front and centre.** Once you're approved, add up to 10 photos and a link to your videos.
+- **Keep all of it.** Clients pay you directly, on the terms you agree. We don't handle the money, and we don't take a cut.
+- **Easy to find.** Clients can search by service and location, and they don't need an account to see your profile.
+- **Clients come straight to you.** Anyone signed in can see the phone number, email or website you choose to add. There's no fee when they get in touch.
+- **Quotes and bookings (Coming soon).** Quote on job posts, sell packages and take bookings, all in one dashboard.
+- **Badges, reviews and writing help (Coming soon).** Verified badges, reviews from finished jobs, and help writing your profile and quotes.
 
 ### Founding Pro offer
-- **H2:** Be one of the first. Stand out from day one.
-- **Body:** Join in Doncaster, Sheffield or Manchester before we open to customers, and you'll be on the platform, with your badge, when the first jobs come in.
-- **Perks:**
-  - A permanent Founding Pro badge
-  - Priority placement at launch
-  - A direct line to the team to shape what we build
-  - A referral link to invite other pros **[TBC: reward]**
-- **Scarcity line:** Limited places in each city. **[TBC: e.g. 300 per city]**
-- **CTA:** Claim my Founding Pro place
+- **Eyebrow:** Founding Pro offer · creatives first
+- **H2:** Be one of the first.
+- **Body:** We're starting with creatives in Doncaster, Sheffield and Manchester, and remote work across the UK. Join now and your profile will be there when clients start looking.
+- **Points:**
+  - A free profile, with no commission or lead fees
+  - New profiles shown first when clients browse
+  - A Founding Pro badge **(Coming soon)**
+- **CTA:** Create my free profile
+- **Don't claim yet:** limited places (there's no limit in place), priority placement (the Terms say how creatives are listed), a direct line to the team, referral links.
 
-### How it works for pros
-1. **Build your profile.** Add your photo, services, prices, portfolio and where you work.
-2. **Get verified.** Quick ID check, plus your insurance and trade cards if your work needs them.
-3. **Win work.** Quote on jobs that match you, sell packages, or open your diary for bookings.
-4. **Do the job.** Agree the details, do the work and get paid directly by your customer.
-
-### Bring your own clients
-> Send your existing customers your own booking link, and keep every job in one place.
+### Up and running in four steps
+1. **Join and tell us about you.** Say what you do, the services you offer and where you're based.
+2. **We read your profile.** Someone on our team approves it, or tells you what to change.
+3. **Add your work.** Upload photos, link your videos and add the contact details you want to share.
+4. **Get found.** Clients find you and get in touch. Agree the details, do the work and get paid directly.
 
 ---
 
@@ -242,38 +244,44 @@ There's no fees page at launch, because there are no fees. If that changes, tell
 
 ## 7. Trust & safety (`/trust`)
 
-- **H1:** Safe to hire. Safe to work.
-- **Sub:** Here's what we do, so you don't have to cross your fingers.
+- **H1:** Know what we check.
+- **Sub:** Here's what we do today, what we don't, and what's coming soon.
 
-- **Clear from the start.** Quotes set out the price, the stages and the dates, so you both know what's been agreed before work begins.
-- **Verified badges.** A badge on a pro's profile shows what we've checked. If there's no badge, ask to see ID before you hire. **[TBC: which ID checks we run]**
-- **Credentials we've looked at.** Gas Safe, NICEIC, NAPIT, CSCS, DBS and insurance documents are reviewed by our team, and we track when they expire.
-- **Honest reviews.** Only people who've completed a job together can leave one. Both sides review blind, so neither can tit-for-tat.
-- **Contact details stay private until you hire.** We hide phone numbers and emails in questions and quotes, so you only share them with someone you've chosen.
-- **Real people when it goes wrong.** If a job isn't right, tell us. We'll look into reports and can remove anyone who breaks the rules. We don't handle payments, so we can't refund or recover money.
-- **Report and block.** On any profile, listing or review.
+**Today**
+- **We read every profile first.** Someone on our team reads each creative's profile before it first goes public. That's a check of the profile, not of their identity, qualifications, insurance or work, and it's not a recommendation.
+- **Ask before you hire.** Creatives add photos, video links and contact details after we've read their profile, so we may not have seen those. Ask about past work, and ask to see ID or insurance if your job needs it.
+- **Contact details need an account.** Visitors can't see a creative's phone number, email or website. Anyone who's signed in can, so creatives should only add what they're happy to share.
+- **We can remove people.** We can take down a profile, or suspend or delete an account. We don't handle payments, so we can't refund or recover money.
 
-**Paying your pro: agree it in writing. Pay them directly.** Cr8v doesn't take or hold payments, so they aren't protected by us. Agree the price and stages in writing, be wary of paying a large sum up front, and always get a receipt.
+**Coming soon**
+- **Verified badges.** We plan to check ID, insurance and trade credentials, and show what we've checked on the profile. We don't do this yet.
+- **Reviews.** You'll be able to review each other once a job is finished. There are no reviews on profiles yet.
+- **Report and block.** Buttons to report a profile or block someone aren't here yet. If someone is in danger, call 999.
+
+**Paying for work: agree it in writing. Pay them directly.** Cr8v doesn't take or hold payments, so they aren't protected by us. Agree the price, what's included and the dates in writing, be wary of paying a large sum up front, and always get a receipt.
 
 ---
 
 ## 8. About (`/about`)
 
 - **H1:** Built for people who make things happen.
+- **Sub:** A place for clients to meet creatives, with every other kind of skilled work coming soon.
 - **Body:**
 > Opening a café takes a shopfitter, an electrician, a signwriter, a photographer and a web designer. Today, that's four or five different apps, each with its own account, its own rules and its own reviews.
 >
-> Cr8v puts every kind of skilled work in one place: the trades, the stylists, the makers and the creatives. One account, and one reputation that follows a pro from job to job.
+> We're building Cr8v to bring every kind of skilled work into one place, with one account. We've started with creatives: photographers, designers, stylists, musicians and more. Trades, home services and other pros are coming soon.
 >
-> It's free for the launch, for customers and for pros. We introduce you, then you agree the price and pay each other directly.
+> It's free for the launch, for clients and for creatives. You find each other here, then you agree the price and pay each other directly.
 >
-> We're starting in Doncaster, Sheffield and Manchester, with remote work open across the UK. We're signing pros up first, so when you post a job, there's someone great ready to quote.
+> We're starting in Doncaster, Sheffield and Manchester, with remote work open across the UK. We're signing creatives up first, so there's great work to see when clients start looking.
 
 - **Why "Cr8v"?** Because creating isn't only for designers. A new kitchen, a perfect fade and a first-dance playlist all get made by someone skilled.
 
 ---
 
 ## 9. FAQ
+
+> **Not live.** There's no FAQ page. These answers mention job posts, quotes, ID checks and reporting, so rewrite them before using any.
 
 **For customers**
 - **Does it cost anything to post a job?** No. Cr8v is free for the launch. You only pay your pro for their work.
@@ -293,6 +301,8 @@ There's no fees page at launch, because there are no fees. If that changes, tell
 ---
 
 ## 10. Sign-up, sign-in and onboarding
+
+> **Partly live.** The pro onboarding steps below are the later plan, including the ID check. Today a creative adds About me, Services and Location, and photos, video and contact details once approved.
 
 **Sign up**
 - **H1:** Join Cr8v
@@ -326,6 +336,8 @@ There's no fees page at launch, because there are no fees. If that changes, tell
 
 ## 11. Empty states and system messages
 
+> **Not live,** except for ordinary errors. These are for quotes, jobs, waitlists and AI help.
+
 - **No quotes yet:** Pros are looking at your job. Most first quotes arrive within a day. **[TBC: replace with real figure]**
 - **No jobs yet (pro):** No matching jobs right now. Make sure your categories and travel distance are set, and we'll email you as soon as one comes in.
 - **Area not live:** We're not in {town} yet. Join the waitlist and help us decide where to go next.
@@ -342,15 +354,17 @@ There's no fees page at launch, because there are no fees. If that changes, tell
 
 | Page | Title (≤60) | Description (≤155) |
 |---|---|---|
-| Home | Cr8v · Skilled people for every job | Meet trusted tradespeople, stylists and creatives. Compare quotes, choose who's right and deal with them directly. Free for the launch. |
-| How it works | How Cr8v works · Book, buy or brief | Book a slot, choose a package or post a job for quotes, then deal with your pro directly. Free for the launch. |
-| For pros | Find work with no lead fees · Cr8v | Free for the launch: no commission, no lead fees, no paying to quote. Become a Founding Pro in Doncaster, Sheffield or Manchester. |
-| Category | {Category} in {Area} · Cr8v | Compare verified {category} pros in {Area}. See reviews, get quotes and deal with them directly. |
-| Trust | Trust & safety · Cr8v | Verified badges, checked credentials, honest reviews and simple advice for hiring and paying a pro directly. |
+| Home | Cr8v · Skilled people for every job. | Find photographers, designers, stylists and other creatives. See their work, contact them and deal with them directly. Free for the launch. |
+| How it works | How it works · Cr8v | Browse creatives, see their work, then get in touch and agree the price between you. Free for the launch. |
+| For pros | For pros · Cr8v | Free for the launch: no commission, no lead fees, no subscription. Create a profile, show your work and let clients contact you directly. |
+| Trust | Trust & safety · Cr8v | What Cr8v checks today, what it doesn't, what's coming soon, and simple advice for hiring and paying a creative directly. |
+| About | About · Cr8v | Cr8v is a UK marketplace where clients meet creatives. Trades, home services and other pros are coming soon. |
 
 ---
 
 ## 13. Pre-launch / recruitment page (`/founding`)
+
+> **Not live.** There's no page, invite link or limit on places yet. Only creatives can join today, so don't post the trades version.
 
 - **Eyebrow:** Doncaster · Sheffield · Manchester
 - **H1:** Your trade. Your town. Free to join.

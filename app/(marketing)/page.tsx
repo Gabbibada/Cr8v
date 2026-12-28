@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, CalendarCheck, ClipboardList, Handshake, Package, ShieldCheck } from "lucide-react";
+import { ArrowRight, Check, Clock, Handshake, Mail, Palette, Search } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CardFan } from "@/components/marketing/card-fan";
 import { CategoryCarousel } from "@/components/marketing/category-carousel";
@@ -21,64 +22,64 @@ const HERO_CARDS = [
   { image: img.cleaner, alt: "A cleaner mopping a bright living room" },
 ];
 
-const HIRING_MODES = [
+const HIRING_STEPS = [
   {
-    icon: CalendarCheck,
-    title: "Book",
-    lead: "Pick a time, done.",
-    body: "Choose a pro and a free slot at a clear fixed or hourly price. Ideal for cleaning, handyman jobs and haircuts.",
-    image: img.barber,
+    icon: Search,
+    title: "Browse",
+    lead: "See their work first.",
+    body: "Search by service and location, then look through photos and videos. You don't need an account.",
+    image: img.photographer,
     tone: "bg-card",
   },
   {
-    icon: Package,
-    title: "Buy",
-    lead: "Packages, priced up front.",
-    body: "A logo, a product shoot, a website: choose a ready-made package with the price and delivery date shown.",
+    icon: Mail,
+    title: "Contact",
+    lead: "Get in touch directly.",
+    body: "Join free to see the contact details a creative has shared, then tell them what you need.",
     image: img.designer,
     tone: "bg-pop-blue text-white",
   },
   {
-    icon: ClipboardList,
-    title: "Brief",
-    lead: "Describe it, compare quotes.",
-    body: "Post your project, get a handful of structured quotes, and choose the pro who fits the job best.",
-    image: img.plumber,
+    icon: Handshake,
+    title: "Agree",
+    lead: "Settle it between you.",
+    body: "Agree the price, the dates and what's included in writing, then pay them directly.",
+    image: img.hairSalon,
     tone: "bg-card",
   },
 ];
 
 const CATEGORIES = [
-  { name: "Building & Trades", examples: "Electricians, plumbers, decorators", image: img.electrician },
-  { name: "Home Services", examples: "Handymen, cleaners, gardeners", image: img.cleaner },
-  { name: "Hair & Beauty", examples: "Mobile and salon stylists, barbers", image: img.hairSalon },
-  { name: "Hire & Transport", examples: "Van & driver, small removals", image: img.removals },
   { name: "Creative & Design", examples: "Photographers, designers, videographers", image: img.photographer },
-  { name: "Digital & Tech", examples: "Web design, development, marketing", image: img.designer },
-  { name: "Artisans & Makers", examples: "Bespoke furniture, signwriting", image: img.carpenter },
-  { name: "Events & Lifestyle", examples: "DJs, caterers, tutors", image: img.dj },
+  { name: "Digital & Tech", examples: "Web design, social content, copywriting", image: img.designer },
+  { name: "Hair & Beauty", examples: "Hair, makeup and fashion styling", image: img.hairSalon },
+  { name: "Artisans & Makers", examples: "Art, craft and handmade pieces", image: img.carpenter },
+  { name: "Building & Trades", examples: "Electricians, plumbers, decorators", image: img.electrician, soon: true },
+  { name: "Home Services", examples: "Handymen, cleaners, gardeners", image: img.cleaner, soon: true },
+  { name: "Hire & Transport", examples: "Van & driver, small removals", image: img.removals, soon: true },
+  { name: "Events & Lifestyle", examples: "DJs, caterers, tutors", image: img.dj, soon: true },
 ];
 
 const MARQUEE = [
-  { label: "Electricians", image: img.electrician },
-  { label: "Hairstylists", image: img.barber },
-  { label: "Van & driver", image: img.removals },
-  { label: "Decorators", image: img.decorator },
-  { label: "Photographers", image: img.photographer },
-  { label: "Gardeners", image: img.gardener },
-  { label: "Bakers", image: img.baker },
-  { label: "Plumbers", image: img.plumber },
+  { label: "Photography", image: img.photographer },
+  { label: "Hair & makeup", image: img.hairSalon },
+  { label: "Graphic design", image: img.designer },
+  { label: "Art & craft", image: img.carpenter },
+  { label: "Music & audio", image: img.dj },
+  { label: "Illustration" },
+  { label: "Videography" },
+  { label: "Web design" },
 ];
 
 const PROMISES = [
   {
-    label: "Customers",
+    label: "Clients",
     figure: "£0",
-    detail: "to post a job or ask for quotes",
+    detail: "to browse, join and get in touch",
     className: "-rotate-2 sm:translate-y-4 sm:rotate-[-4deg]",
   },
   {
-    label: "Pros",
+    label: "Creatives",
     figure: "0%",
     detail: "commission, with no lead fees or subscription",
     className: "bg-brand text-brand-foreground z-10 sm:-translate-y-2 sm:scale-105",
@@ -87,7 +88,7 @@ const PROMISES = [
   {
     label: "Every job",
     figure: "100%",
-    detail: "of the price goes straight to your pro",
+    detail: "of the price goes straight to your creative",
     className: "rotate-2 sm:translate-y-6 sm:rotate-[4deg]",
   },
 ];
@@ -95,10 +96,10 @@ const PROMISES = [
 const CAFE_CREW = ["Shopfitter", "Electrician", "Signwriter", "Photographer", "Web designer", "Baker"];
 
 const PRO_BENEFITS = [
-  "A professional profile and portfolio",
-  "Quotes, bookings and job details in one place",
-  "Verified badges for ID, insurance and trade cards",
-  "AI help writing your profile and quotes",
+  { label: "A free profile, open for anyone to browse" },
+  { label: "Up to 10 photos and a link to your videos" },
+  { label: "Your contact details, shown only to people who sign in" },
+  { label: "Quotes, bookings and reviews", soon: true },
 ];
 
 export default function HomePage() {
@@ -108,7 +109,7 @@ export default function HomePage() {
       <section className="w-full px-4 pt-16 pb-20 text-center sm:px-6 sm:pt-24 lg:px-10">
         <Reveal>
           <Eyebrow>
-            Founding Pros wanted · <span className="text-brand">South Yorkshire & Manchester</span>
+            Creatives wanted · <span className="text-brand">South Yorkshire & Manchester</span>
           </Eyebrow>
         </Reveal>
         <Reveal
@@ -121,42 +122,42 @@ export default function HomePage() {
         <WordReveal
           delay={250}
           className="text-muted-foreground mx-auto mt-6 max-w-xl text-lg text-pretty"
-          text="Trusted tradespeople, stylists and creatives near you. Compare quotes, choose who's right and deal with them directly. Free for the launch."
+          text="We're starting with creatives: photographers, designers, stylists and more. See their work, get in touch and deal with them directly. Free for the launch."
         />
         <Reveal delay={450} className="mt-8 flex flex-wrap justify-center gap-3">
           <Button size="lg" asChild>
-            <Link href="/sign-up">
-              Find a pro <ArrowRight data-icon="inline-end" />
+            <Link href="/creatives">
+              Find a creative <ArrowRight data-icon="inline-end" />
             </Link>
           </Button>
           <Button size="lg" variant="outline" className="bg-card" asChild>
-            <Link href="#for-pros">I&apos;m a pro</Link>
+            <Link href="#for-pros">I&apos;m a creative</Link>
           </Button>
         </Reveal>
         <Reveal delay={550} className="relative mx-auto mt-14 max-w-3xl 2xl:max-w-4xl">
           <CardFan cards={HERO_CARDS} />
-          <ChatTag className="top-2 left-[6%] rotate-[-6deg] sm:left-[18%]">@sam.sparks</ChatTag>
+          <ChatTag className="top-2 left-[6%] rotate-[-6deg] sm:left-[18%]">Photo shoots</ChatTag>
           <ChatTag tone="blue" className="top-10 right-[4%] rotate-[5deg] sm:right-[16%]">
-            @leah.styles
+            Logo design
           </ChatTag>
           <ChatTag tone="lime" className="bottom-0 left-1/2 -translate-x-1/2 rotate-[-2deg]">
-            Quotes, not callouts
+            Deal direct
           </ChatTag>
         </Reveal>
       </section>
 
-      {/* Three ways to hire */}
+      {/* Three steps to hire */}
       <section id="how-it-works" className="w-full scroll-mt-24 px-4 py-20 sm:px-6 lg:px-10">
         <Reveal className="text-center">
           <Eyebrow>
-            Your job, <span className="text-pop-blue">your way</span>
+            Your project, <span className="text-pop-blue">your way</span>
           </Eyebrow>
           <h2 className="text-display mx-auto mt-4 max-w-3xl text-4xl sm:text-6xl">
-            Three ways to hire. No middleman.
+            Three steps to hire. No middleman.
           </h2>
         </Reveal>
         <div className="mt-14 grid gap-4 md:grid-cols-3">
-          {HIRING_MODES.map(({ icon: Icon, title, lead, body, image, tone }, i) => (
+          {HIRING_STEPS.map(({ icon: Icon, title, lead, body, image, tone }, i) => (
             <Reveal key={title} delay={i * 120} className={cn("rounded-[1.75rem] p-3 shadow-sm", tone)}>
               <div className="relative aspect-[4/3] overflow-hidden rounded-[1.25rem]">
                 <Image
@@ -185,6 +186,10 @@ export default function HomePage() {
             </Reveal>
           ))}
         </div>
+        <Reveal className="text-muted-foreground mt-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-center text-sm">
+          <Badge variant="secondary">Coming soon</Badge>
+          Post a job for quotes, book a slot or buy a ready-made package.
+        </Reveal>
       </section>
 
       {/* Categories */}
@@ -192,12 +197,13 @@ export default function HomePage() {
         <Reveal className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <Eyebrow>
-              Eight categories · <span className="text-brand">one account</span>
+              Creatives first · <span className="text-brand">more coming soon</span>
             </Eyebrow>
             <h2 className="text-display mt-4 max-w-xl text-4xl sm:text-6xl">Every kind of skilled work.</h2>
           </div>
           <p className="text-muted-foreground max-w-sm">
-            From a rewire to a wedding DJ. On-site pros in Doncaster, Sheffield and Manchester; remote work UK-wide.
+            We&apos;re open to creatives now, starting in Doncaster, Sheffield and Manchester, with remote work UK-wide.
+            Trades, home services and more will follow.
           </p>
         </Reveal>
         <Reveal delay={150} className="mt-12">
@@ -206,7 +212,7 @@ export default function HomePage() {
       </section>
 
       {/* Marquee band */}
-      <section aria-label="Pros on the platform" className="px-3 py-8 sm:px-4 lg:px-6">
+      <section aria-label="Creative services you can offer or look for" className="px-3 py-8 sm:px-4 lg:px-6">
         <Marquee items={MARQUEE} className="bg-pop-lime text-pop-ink w-full rounded-[2rem] py-8 sm:py-10" />
       </section>
 
@@ -221,8 +227,8 @@ export default function HomePage() {
           </span>
           <h2 className="text-display mt-6 text-4xl sm:text-6xl">Free for the launch. For everyone.</h2>
           <p className="text-muted-foreground mt-5 max-w-md text-lg">
-            We bring you together, and the rest is between you. Agree the price and pay your pro directly: we don&apos;t
-            handle the money or take a cut.
+            We bring you together, and the rest is between you. Agree the price and pay each other directly: we
+            don&apos;t handle the money or take a cut.
           </p>
         </Reveal>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-0">
@@ -255,14 +261,15 @@ export default function HomePage() {
         <Reveal className="bg-pop-ink grid gap-10 rounded-[2rem] p-8 text-white sm:p-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
           <div>
             <Eyebrow className="text-white/60">
-              One account. <span className="text-pop-lime">Every trade.</span>
+              Coming soon · <span className="text-pop-lime">Every trade</span>
             </Eyebrow>
             <h2 className="text-display mt-4 text-4xl sm:text-5xl">
               Opening a café? That&apos;s six pros, not six apps.
             </h2>
             <p className="mt-5 max-w-md text-white/75">
               A shopfitter, an electrician, a signwriter, a photographer, a web designer and someone to bake the first
-              batch. Find all of them here, with one account and one place to compare them.
+              batch. We&apos;re building one place to find all of them, with one account. Creatives like photographers
+              and web designers can join now. The rest are coming soon.
             </p>
           </div>
           <ul className="flex flex-wrap gap-2" aria-label="Pros a new café might hire">
@@ -294,10 +301,10 @@ export default function HomePage() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
           <div className="relative flex h-full flex-col justify-end p-8">
-            <BadgeCheck className="size-6" aria-hidden />
+            <Palette className="size-6" aria-hidden />
             <h2 className="text-display mt-4 text-4xl sm:text-5xl">Grow your business.</h2>
             <p className="mt-3 max-w-sm text-white/80">
-              Free for the launch. No commission, no lead fees and no paying to quote.
+              Free for the launch. No commission, no lead fees and no subscription.
             </p>
             <Button
               size="lg"
@@ -305,25 +312,33 @@ export default function HomePage() {
               className="mt-6 w-fit border-white bg-white text-black hover:bg-white/90"
               asChild
             >
-              <Link href="/pros#founding">Become a Founding Pro</Link>
+              <Link href="/pros">See how it works</Link>
             </Button>
           </div>
         </Reveal>
         <Reveal delay={120} className="bg-card flex flex-col rounded-[2rem] border p-8">
           <Eyebrow>
-            Founding Pro offer · <span className="text-brand">limited places</span>
+            For creatives · <span className="text-brand">join now</span>
           </Eyebrow>
-          <h2 className="text-display mt-4 text-4xl sm:text-5xl">Everything you need to win work.</h2>
+          <h2 className="text-display mt-4 text-4xl sm:text-5xl">Show your work. Get found.</h2>
           <ul className="mt-8 grid gap-3">
-            {PRO_BENEFITS.map((item) => (
-              <li key={item} className="bg-muted flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium">
-                <ShieldCheck className="text-brand size-4 shrink-0" aria-hidden />
-                {item}
-              </li>
-            ))}
+            {PRO_BENEFITS.map(({ label, soon }) => {
+              const Icon = soon ? Clock : Check;
+              return (
+                <li key={label} className="bg-muted flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium">
+                  <Icon className="text-brand size-4 shrink-0" aria-hidden />
+                  {label}
+                  {soon && (
+                    <Badge variant="outline" className="ml-auto">
+                      Coming soon
+                    </Badge>
+                  )}
+                </li>
+              );
+            })}
           </ul>
           <Button size="lg" className="mt-8 w-fit" asChild>
-            <Link href="/sign-up">
+            <Link href="/sign-up?as=creative">
               Create a free account <ArrowRight data-icon="inline-end" />
             </Link>
           </Button>
@@ -333,14 +348,14 @@ export default function HomePage() {
       {/* Closing */}
       <section className="w-full px-4 pt-8 pb-24 text-center sm:px-6 lg:px-10">
         <Reveal>
-          <h2 className="text-display text-4xl sm:text-6xl">Got a job in mind?</h2>
+          <h2 className="text-display text-4xl sm:text-6xl">Got a project in mind?</h2>
           <p className="text-muted-foreground mx-auto mt-5 max-w-md text-lg">
-            Tell us about it in a sentence. It&apos;s free, and there&apos;s no obligation to hire.
+            Have a look at who&apos;s here. It&apos;s free to browse, and there&apos;s no obligation to hire.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button size="lg" asChild>
-              <Link href="/sign-up">
-                Get started <ArrowRight data-icon="inline-end" />
+              <Link href="/creatives">
+                Find a creative <ArrowRight data-icon="inline-end" />
               </Link>
             </Button>
             <Button size="lg" variant="outline" className="bg-card" asChild>
