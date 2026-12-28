@@ -15,10 +15,20 @@ describe("safeNextPath", () => {
 });
 
 describe("signUpSchema", () => {
-  const valid = { displayName: "Sam Taylor", email: "sam@example.com", password: "hammer2026" };
+  const valid = {
+    accountType: "creative",
+    displayName: "Sam Taylor",
+    email: "sam@example.com",
+    password: "hammer2026",
+  };
 
   it("accepts a valid sign-up", () => {
     expect(signUpSchema.safeParse(valid).success).toBe(true);
+  });
+
+  it("requires a known account type", () => {
+    expect(signUpSchema.safeParse({ ...valid, accountType: undefined }).success).toBe(false);
+    expect(signUpSchema.safeParse({ ...valid, accountType: "admin" }).success).toBe(false);
   });
 
   it("requires letters and digits in the password", () => {

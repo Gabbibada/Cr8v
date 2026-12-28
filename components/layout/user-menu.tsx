@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { LayoutDashboard, LogOut } from "lucide-react";
+import { LayoutDashboard, LogOut, ShieldCheck } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { signOut } from "@/features/auth/actions";
 
-type UserMenuProps = { displayName: string; email: string | null; avatarUrl: string | null };
+type UserMenuProps = { displayName: string; email: string | null; avatarUrl: string | null; isAdmin: boolean };
 
 function initials(name: string) {
   return name
@@ -24,7 +24,7 @@ function initials(name: string) {
     .toUpperCase();
 }
 
-export function UserMenu({ displayName, email, avatarUrl }: UserMenuProps) {
+export function UserMenu({ displayName, email, avatarUrl, isAdmin }: UserMenuProps) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -47,6 +47,13 @@ export function UserMenu({ displayName, email, avatarUrl }: UserMenuProps) {
             <LayoutDashboard /> Dashboard
           </Link>
         </DropdownMenuItem>
+        {isAdmin && (
+          <DropdownMenuItem asChild>
+            <Link href="/admin">
+              <ShieldCheck /> Approvals
+            </Link>
+          </DropdownMenuItem>
+        )}
         <DropdownMenuItem onSelect={() => signOut()}>
           <LogOut /> Sign out
         </DropdownMenuItem>

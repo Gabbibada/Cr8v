@@ -3,11 +3,15 @@ import { connection } from "next/server";
 import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 
+export type AccountType = "creative" | "client";
+
 export type CurrentUser = {
   id: string;
   email: string | null;
   displayName: string;
   avatarUrl: string | null;
+  /** Null until chosen: OAuth sign-ups and accounts from before M1. */
+  accountType: AccountType | null;
   isProvider: boolean;
   isAdmin: boolean;
 };
@@ -25,7 +29,7 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("display_name, avatar_url, is_provider, is_admin")
+    .select("display_name, avatar_url, account_type, is_provider, is_admin")
     .eq("id", claims.sub)
     .single();
   if (!profile) return null;
@@ -35,6 +39,7 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
     email: typeof claims.email === "string" ? claims.email : null,
     displayName: profile.display_name,
     avatarUrl: profile.avatar_url,
+    accountType: profile.account_type as AccountType | null,
     isProvider: profile.is_provider,
     isAdmin: profile.is_admin,
   };

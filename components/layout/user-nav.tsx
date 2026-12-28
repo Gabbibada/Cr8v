@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { NotificationBell } from "@/features/notifications/components/notification-bell";
 import { getCurrentUser } from "@/lib/auth";
 import { UserMenu } from "./user-menu";
 
@@ -20,5 +21,10 @@ export async function UserNav() {
     );
   }
 
-  return <UserMenu displayName={user.displayName} email={user.email} avatarUrl={user.avatarUrl} />;
+  return (
+    <div className="flex items-center gap-1.5">
+      <NotificationBell />
+      <UserMenu displayName={user.displayName} email={user.email} avatarUrl={user.avatarUrl} isAdmin={user.isAdmin} />
+    </div>
+  );
 }

@@ -44,6 +44,9 @@ Node 24 (`nvm use`). Docker must be running for the local database.
 - **AI:** all model calls go through `features/ai/run.ts#runStructured`. Register a per-user limit in
   `features/ai/limits.ts`, version prompts, and always keep a manual fallback when AI is unavailable.
   Model choices live in `features/ai/models.ts`.
+- **Creative approval:** `creative_profiles.status` changes only through the `submit_creative_profile`
+  and `review_creative_profile` database functions. Admins are set in the database (`is_admin`).
+- **Uploads** go from the browser straight to Supabase Storage, limited by bucket settings and policies.
 - **No money moves through the app.** See the launch model above.
 
 ## Conventions

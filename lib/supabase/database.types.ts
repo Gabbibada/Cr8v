@@ -60,8 +60,142 @@ export type Database = {
           },
         ];
       };
+      creative_contacts: {
+        Row: {
+          email: string | null;
+          phone: string | null;
+          updated_at: string;
+          user_id: string;
+          website: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          email?: string | null;
+          phone?: string | null;
+          updated_at?: string;
+          user_id: string;
+          website?: string | null;
+        };
+        Update: {
+          email?: string | null;
+          phone?: string | null;
+          updated_at?: string;
+          user_id?: string;
+          website?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "creative_contacts_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: true;
+            referencedRelation: "creative_profiles";
+            referencedColumns: ["user_id"];
+          },
+        ];
+      };
+      creative_profiles: {
+        Row: {
+          about: string;
+          created_at: string;
+          location: string;
+          review_note: string | null;
+          reviewed_at: string | null;
+          reviewed_by: string | null;
+          services: string[];
+          status: string;
+          submitted_at: string;
+          updated_at: string;
+          user_id: string;
+          video_url: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          about: string;
+          created_at?: string;
+          location: string;
+          review_note?: string | null;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
+          services: string[];
+          status?: string;
+          submitted_at?: string;
+          updated_at?: string;
+          user_id: string;
+          video_url?: string | null;
+        };
+        Update: {
+          about?: string;
+          created_at?: string;
+          location?: string;
+          review_note?: string | null;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
+          services?: string[];
+          status?: string;
+          submitted_at?: string;
+          updated_at?: string;
+          user_id?: string;
+          video_url?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "creative_profiles_reviewed_by_fkey";
+            columns: ["reviewed_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "creative_profiles_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: true;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      notifications: {
+        Row: {
+          body: string;
+          created_at: string;
+          href: string | null;
+          id: string;
+          read_at: string | null;
+          title: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          body: string;
+          created_at?: string;
+          href?: string | null;
+          id?: string;
+          read_at?: string | null;
+          title: string;
+          user_id: string;
+        };
+        Update: {
+          body?: string;
+          created_at?: string;
+          href?: string | null;
+          id?: string;
+          read_at?: string | null;
+          title?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "notifications_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       profiles: {
         Row: {
+          account_type: string | null;
           avatar_url: string | null;
           created_at: string;
           display_name: string;
@@ -72,6 +206,7 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          account_type?: string | null;
           avatar_url?: string | null;
           created_at?: string;
           display_name: string;
@@ -81,6 +216,7 @@ export type Database = {
           updated_at?: string;
         };
         Update: {
+          account_type?: string | null;
           avatar_url?: string | null;
           created_at?: string;
           display_name?: string;
@@ -97,6 +233,12 @@ export type Database = {
     };
     Functions: {
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
+      is_approved_creative: { Args: Record<PropertyKey, never>; Returns: boolean };
+      review_creative_profile: { Args: { p_approve: boolean; p_note?: string; p_user_id: string }; Returns: undefined };
+      submit_creative_profile: {
+        Args: { p_about: string; p_location: string; p_services: string[] };
+        Returns: undefined;
+      };
     };
     Enums: {
       [_ in never]: never;

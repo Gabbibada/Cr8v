@@ -64,7 +64,7 @@ export default function ProsPage() {
       />
       <Reveal delay={300} className="-mt-4 flex flex-wrap justify-center gap-3 px-4">
         <Button size="lg" asChild>
-          <Link href="/sign-up">
+          <Link href="/sign-up?as=creative">
             Become a Founding Pro <ArrowRight data-icon="inline-end" />
           </Link>
         </Button>
@@ -116,7 +116,7 @@ export default function ProsPage() {
             className="mt-8 w-fit border-white bg-white text-black hover:bg-white/90"
             asChild
           >
-            <Link href="/sign-up">Claim my Founding Pro place</Link>
+            <Link href="/sign-up?as=creative">Claim my Founding Pro place</Link>
           </Button>
         </Reveal>
       </section>

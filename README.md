@@ -42,6 +42,6 @@ http://127.0.0.1:54324, and the database UI (Studio) is at http://127.0.0.1:5432
 - **Site:** Vercel project `cr8v` (team Cr8v), functions in Dublin (`vercel.json`). Pushes to `main`
   deploy production; every other branch gets its own preview URL.
 - **Database:** Supabase project `Cr8v` (`ahhavxefacsiczjvxpxh`, eu-west-1). Apply new migrations with
-  `npx supabase db push --remote` after they merge to `main`.
+  `npx supabase db push --remote` just before merging to `main`, because merging publishes the code.
 - **Environment variables** live in Vercel (Supabase URL, publishable and secret keys). The site URL is
   derived from the Vercel deployment, so it isn't set there.

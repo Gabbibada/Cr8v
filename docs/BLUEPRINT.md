@@ -458,7 +458,8 @@ Each milestone ends with something demonstrable on a preview deployment. AI feat
 | # | Milestone | Outcome |
 |---|---|---|
 | M0 | **Foundations** | Repo, Next.js + Tailwind + shadcn, Supabase local dev, CI, design tokens, app shell, auth (email + Google); `features/ai` module with logging and rate limits |
-| M1 | **Profiles & categories** | Full category taxonomy + launch areas (Doncaster, Sheffield, Manchester) + seed data; provider onboarding; public profiles with portfolio; credential uploads; **AI profile writing help** |
+| M1 | **Creatives** (in progress) | Sign-up choice (creative, or hiring a creative); profile with about, services and location; admin approval; in-app notifications; creative dashboard with up to 10 photos, a video link and contact details; "Upgrade to Pro" shown as coming soon. See [decision 0003](decisions/0003-creatives-first.md) |
+| M1b | **Public profiles & categories** | Public creative profiles that clients can browse; full category taxonomy + launch areas (Doncaster, Sheffield, Manchester) + seed data; the other pro types; credential uploads; **AI profile writing help** |
 | M2 | **Services & search** | Service listings with packages and durations; keyword + postcode radius + filters; city/category landing pages; waitlist outside launch areas; **plain-English & semantic search** |
 | M3 | **Jobs & quotes** | Post job with structured questions/photos; **AI job assistant + price guidance**; job Q&A; matching notifications; quotes, change requests + revisions with **AI quote drafting** |
 | M4 | **Orders & booking** | Unified Order lifecycle with order timeline, notes and delivery uploads; contact details shared after hire; availability + slot booking; clear "you pay each other directly" notices. **No payments** |
