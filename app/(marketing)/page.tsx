@@ -309,7 +309,7 @@ export default function HomePage() {
             <Button
               size="lg"
               variant="outline"
-              className="mt-6 w-fit border-white bg-white text-black hover:bg-white/90"
+              className="mt-6 w-fit border-white bg-white text-black hover:bg-white/90 hover:text-black dark:border-white dark:bg-white dark:hover:bg-white/90"
               asChild
             >
               <Link href="/pros">See how it works</Link>

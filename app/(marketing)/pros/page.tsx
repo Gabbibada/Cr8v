@@ -125,7 +125,7 @@ export default function ProsPage() {
           <Button
             size="lg"
             variant="outline"
-            className="mt-8 w-fit border-white bg-white text-black hover:bg-white/90"
+            className="mt-8 w-fit border-white bg-white text-black hover:bg-white/90 hover:text-black dark:border-white dark:bg-white dark:hover:bg-white/90"
             asChild
           >
             <Link href="/sign-up?as=creative">Create my free profile</Link>
