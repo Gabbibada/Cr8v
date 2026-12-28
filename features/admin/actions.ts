@@ -6,6 +6,7 @@ import { z } from "zod";
 import type { FormState } from "@/features/creatives/actions";
 import { PHOTO_BUCKET } from "@/features/creatives/photos";
 import { getCurrentUser } from "@/lib/auth";
+import { cleanEmail } from "@/lib/email-address";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { getUser } from "./queries";
@@ -51,7 +52,10 @@ export async function setSuspended(_prev: FormState, formData: FormData): Promis
   return { saved: true };
 }
 
-const deleteSchema = z.object({ userId: z.uuid(), confirmEmail: z.string().trim().toLowerCase() });
+const deleteSchema = z.object({
+  userId: z.uuid(),
+  confirmEmail: z.string().transform((value) => cleanEmail(value).toLowerCase()),
+});
 
 export async function deleteUser(_prev: FormState, formData: FormData): Promise<FormState> {
   if (!(await isAdmin())) return { error: NOT_ALLOWED };

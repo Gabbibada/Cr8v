@@ -1,7 +1,8 @@
 import { z } from "zod";
+import { emailSchema } from "@/lib/email-address";
 
 export const signInSchema = z.object({
-  email: z.email("Enter a valid email address"),
+  email: emailSchema,
   password: z.string().min(1, "Enter your password"),
 });
 
@@ -16,11 +17,11 @@ const newPassword = z
 export const signUpSchema = z.object({
   accountType: accountTypeSchema,
   displayName: z.string().trim().min(1, "Enter your name").max(80, "Name must be 80 characters or fewer"),
-  email: z.email("Enter a valid email address"),
+  email: emailSchema,
   password: newPassword,
 });
 
-export const resetRequestSchema = z.object({ email: z.email("Enter a valid email address") });
+export const resetRequestSchema = z.object({ email: emailSchema });
 
 export const resetPasswordSchema = z.object({
   tokenHash: z.string().min(1).max(200),
