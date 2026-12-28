@@ -5,7 +5,14 @@ import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { publicEnv } from "@/lib/env";
 import { createClient } from "@/lib/supabase/server";
-import { accountTypeSchema, safeNextPath, signInSchema, signUpSchema } from "./schemas";
+import {
+  accountTypeSchema,
+  resetPasswordSchema,
+  resetRequestSchema,
+  safeNextPath,
+  signInSchema,
+  signUpSchema,
+} from "./schemas";
 
 export type AuthFormState = {
   error?: string;
@@ -96,6 +103,57 @@ export async function signUp(_prev: AuthFormState, formData: FormData): Promise<
   }
 
   redirect(next);
+}
+
+export async function requestPasswordReset(_prev: AuthFormState, formData: FormData): Promise<AuthFormState> {
+  const values = keptValues(formData);
+  const parsed = resetRequestSchema.safeParse({ email: formData.get("email") });
+  if (!parsed.success) return { fieldErrors: firstErrors(parsed.error.issues), values };
+
+  const { email } = parsed.data;
+  const supabase = await createClient();
+  const { error } = await supabase.auth.resetPasswordForEmail(email);
+  // The per-address limit only applies to real accounts, so showing it would reveal who has one.
+  if (error && error.code !== "over_email_send_rate_limit") {
+    console.error("Password reset request failed", error.code ?? error.status);
+    return { error: "We couldn't send a link just now. Please try again in a few minutes.", values };
+  }
+
+  return { message: `If there's an account for ${email}, we've sent it a link to choose a new password.` };
+}
+
+export type ResetPasswordState = { error?: string; linkFailed?: boolean; done?: boolean };
+
+export async function resetPassword(_prev: ResetPasswordState, formData: FormData): Promise<ResetPasswordState> {
+  const parsed = resetPasswordSchema.safeParse({
+    tokenHash: formData.get("tokenHash"),
+    password: formData.get("password"),
+  });
+  if (!parsed.success) {
+    const issue = parsed.error.issues[0];
+    return issue.path[0] === "tokenHash" ? { linkFailed: true } : { error: issue.message };
+  }
+
+  // The link is only used up here, not when the page opens, so email scanners can't spend it.
+  const supabase = await createClient();
+  const { error: linkError } = await supabase.auth.verifyOtp({
+    type: "recovery",
+    token_hash: parsed.data.tokenHash,
+  });
+  if (linkError) return { linkFailed: true };
+
+  const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
+  // Choosing the current password again is fine: they know it now.
+  if (error && error.code !== "same_password") {
+    console.error("Password reset failed", error.code ?? error.status);
+    await supabase.auth.signOut({ scope: "local" });
+    return { linkFailed: true };
+  }
+  // Anyone else signed in with the old password loses access.
+  await supabase.auth.signOut({ scope: "others" });
+
+  revalidatePath("/", "layout");
+  return { done: true };
 }
 
 // For people who haven't chosen yet (OAuth, older accounts) or picked the wrong one.

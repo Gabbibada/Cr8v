@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { safeNextPath, signUpSchema } from "./schemas";
+import { resetPasswordSchema, safeNextPath, signUpSchema } from "./schemas";
 
 describe("safeNextPath", () => {
   it("keeps same-site paths", () => {
@@ -38,5 +38,16 @@ describe("signUpSchema", () => {
 
   it("trims and requires a name", () => {
     expect(signUpSchema.safeParse({ ...valid, displayName: "   " }).success).toBe(false);
+  });
+});
+
+describe("resetPasswordSchema", () => {
+  it("holds new passwords to the sign-up rules", () => {
+    expect(resetPasswordSchema.safeParse({ tokenHash: "abc", password: "hammer2026" }).success).toBe(true);
+    expect(resetPasswordSchema.safeParse({ tokenHash: "abc", password: "hammer" }).success).toBe(false);
+  });
+
+  it("needs a link", () => {
+    expect(resetPasswordSchema.safeParse({ tokenHash: null, password: "hammer2026" }).success).toBe(false);
   });
 });
