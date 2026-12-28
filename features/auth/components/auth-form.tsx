@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Field } from "@/components/field";
 import { Separator } from "@/components/ui/separator";
 import { brand } from "@/lib/config/brand";
+import { legal } from "@/lib/config/legal";
 import { signIn, signInWithGoogle, signUp, type AuthFormState } from "../actions";
 import { AccountTypeChoice } from "./account-type-choice";
 
@@ -112,6 +113,43 @@ export function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
             >
               Forgot your password?
             </Link>
+          )}
+          {isSignUp && (
+            <div className="grid gap-2 text-sm">
+              <div className="flex items-start gap-3">
+                <input
+                  // Remounts so React's form reset after an action keeps the tick.
+                  key={String(state.values?.agree)}
+                  id="agree"
+                  name="agree"
+                  type="checkbox"
+                  defaultChecked={state.values?.agree}
+                  aria-invalid={Boolean(state.fieldErrors?.agree)}
+                  aria-describedby={state.fieldErrors?.agree ? "agree-error" : undefined}
+                  className="accent-foreground focus-visible:ring-ring/50 mt-0.5 size-4 shrink-0 outline-none focus-visible:ring-3"
+                  required
+                />
+                <label htmlFor="agree">
+                  I&apos;m {legal.minimumAge} or over and I agree to the{" "}
+                  <Link href="/terms" target="_blank" className="underline underline-offset-4">
+                    Terms
+                  </Link>
+                  .
+                </label>
+              </div>
+              {state.fieldErrors?.agree && (
+                <p id="agree-error" className="text-destructive">
+                  {state.fieldErrors.agree}
+                </p>
+              )}
+              <p className="text-muted-foreground">
+                Our{" "}
+                <Link href="/privacy" target="_blank" className="underline underline-offset-4">
+                  Privacy page
+                </Link>{" "}
+                explains how we use your details.
+              </p>
+            </div>
           )}
           {notice && !state.error && (
             <p role="status" className="bg-pop-lime text-pop-ink rounded-xl p-3 text-sm">

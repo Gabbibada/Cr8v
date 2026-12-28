@@ -20,6 +20,7 @@ describe("signUpSchema", () => {
     displayName: "Sam Taylor",
     email: "sam@example.com",
     password: "hammer2026",
+    agree: "on",
   };
 
   it("accepts a valid sign-up", () => {
@@ -29,6 +30,10 @@ describe("signUpSchema", () => {
   it("requires a known account type", () => {
     expect(signUpSchema.safeParse({ ...valid, accountType: undefined }).success).toBe(false);
     expect(signUpSchema.safeParse({ ...valid, accountType: "admin" }).success).toBe(false);
+  });
+
+  it("requires people to confirm their age and agree to the terms", () => {
+    expect(signUpSchema.safeParse({ ...valid, agree: undefined }).success).toBe(false);
   });
 
   it("requires letters and digits in the password", () => {
