@@ -17,17 +17,21 @@ export default function AboutPage() {
       <PageHero
         eyebrow={`About ${brand.name}`}
         title="Built for people who make things happen."
-        lead="One account, one safe way to pay, and one reputation that follows a pro from job to job."
+        lead="One place to meet, one account, and one reputation that follows a pro from job to job."
       />
 
       <section className="mx-auto grid max-w-3xl gap-6 px-4 py-12 text-lg sm:px-6">
         <Reveal as="p">
           Opening a café takes a shopfitter, an electrician, a signwriter, a photographer and a web designer. Today,
-          that&apos;s four or five different apps, each with its own account, its own way of paying and its own reviews.
+          that&apos;s four or five different apps, each with its own account, its own rules and its own reviews.
         </Reveal>
         <Reveal as="p" delay={80}>
           {brand.name} puts every kind of skilled work in one place: the trades, the stylists, the makers and the
-          creatives. One account, one way to pay safely, and one reputation that follows a pro from job to job.
+          creatives. One account, and one reputation that follows a pro from job to job.
+        </Reveal>
+        <Reveal as="p" delay={120}>
+          It&apos;s free for the launch, for customers and for pros. We introduce you, then you agree the price and pay
+          each other directly.
         </Reveal>
         <Reveal as="p" delay={160}>
           We&apos;re starting in Doncaster, Sheffield and Manchester, with remote work open across the UK. We&apos;re

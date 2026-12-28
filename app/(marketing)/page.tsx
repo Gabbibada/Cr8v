@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, CalendarCheck, ClipboardList, Package, ShieldCheck } from "lucide-react";
+import { ArrowRight, BadgeCheck, CalendarCheck, ClipboardList, Handshake, Package, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CardFan } from "@/components/marketing/card-fan";
 import { CategoryCarousel } from "@/components/marketing/category-carousel";
@@ -42,7 +42,7 @@ const HIRING_MODES = [
     icon: ClipboardList,
     title: "Brief",
     lead: "Describe it, compare quotes.",
-    body: "Post your project, get a handful of structured quotes from vetted pros, and pay in stages as the work gets done.",
+    body: "Post your project, get a handful of structured quotes, and choose the pro who fits the job best.",
     image: img.plumber,
     tone: "bg-card",
   },
@@ -78,16 +78,16 @@ const PROMISES = [
     className: "-rotate-2 sm:translate-y-4 sm:rotate-[-4deg]",
   },
   {
-    label: "Founding Pros",
+    label: "Pros",
     figure: "0%",
-    detail: "commission for 6 months or your first £3,000",
+    detail: "commission, with no lead fees or subscription",
     className: "bg-brand text-brand-foreground z-10 sm:-translate-y-2 sm:scale-105",
-    badge: "Limited",
+    badge: "Launch",
   },
   {
     label: "Every job",
     figure: "100%",
-    detail: "of your payment held until the work is done",
+    detail: "of the price goes straight to your pro",
     className: "rotate-2 sm:translate-y-6 sm:rotate-[4deg]",
   },
 ];
@@ -96,7 +96,7 @@ const CAFE_CREW = ["Shopfitter", "Electrician", "Signwriter", "Photographer", "W
 
 const PRO_BENEFITS = [
   "A professional profile and portfolio",
-  "Quotes, bookings and staged payments in one place",
+  "Quotes, bookings and job details in one place",
   "Verified badges for ID, insurance and trade cards",
   "AI help writing your profile and quotes",
 ];
@@ -121,7 +121,7 @@ export default function HomePage() {
         <WordReveal
           delay={250}
           className="text-muted-foreground mx-auto mt-6 max-w-xl text-lg text-pretty"
-          text="Trusted tradespeople, stylists and creatives near you. Compare quotes, book in minutes and pay safely: your money is held until the work is done."
+          text="Trusted tradespeople, stylists and creatives near you. Compare quotes, choose who's right and deal with them directly. Free for the launch."
         />
         <Reveal delay={450} className="mt-8 flex flex-wrap justify-center gap-3">
           <Button size="lg" asChild>
@@ -152,7 +152,7 @@ export default function HomePage() {
             Your job, <span className="text-pop-blue">your way</span>
           </Eyebrow>
           <h2 className="text-display mx-auto mt-4 max-w-3xl text-4xl sm:text-6xl">
-            Three ways to hire. One safe way to pay.
+            Three ways to hire. No middleman.
           </h2>
         </Reveal>
         <div className="mt-14 grid gap-4 md:grid-cols-3">
@@ -210,19 +210,19 @@ export default function HomePage() {
         <Marquee items={MARQUEE} className="bg-pop-lime text-pop-ink w-full rounded-[2rem] py-8 sm:py-10" />
       </section>
 
-      {/* Payment protection */}
+      {/* Free for the launch */}
       <section
-        id="protection"
+        id="free"
         className="grid w-full scroll-mt-24 items-center gap-16 px-4 py-24 sm:px-6 lg:grid-cols-2 lg:px-10"
       >
         <Reveal>
           <span className="bg-card flex size-11 items-center justify-center rounded-2xl border shadow-sm">
-            <ShieldCheck className="size-5" aria-hidden />
+            <Handshake className="size-5" aria-hidden />
           </span>
-          <h2 className="text-display mt-6 text-4xl sm:text-6xl">Paid safely, every time.</h2>
+          <h2 className="text-display mt-6 text-4xl sm:text-6xl">Free for the launch. For everyone.</h2>
           <p className="text-muted-foreground mt-5 max-w-md text-lg">
-            You pay into a secure holding account, and the pro is paid when you confirm the job&apos;s done. No cash in
-            hand, no chasing invoices, no awkward conversations.
+            We bring you together, and the rest is between you. Agree the price and pay your pro directly: we don&apos;t
+            handle the money or take a cut.
           </p>
         </Reveal>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-0">
@@ -262,7 +262,7 @@ export default function HomePage() {
             </h2>
             <p className="mt-5 max-w-md text-white/75">
               A shopfitter, an electrician, a signwriter, a photographer, a web designer and someone to bake the first
-              batch. Hire all of them here, pay them all the same safe way, and keep every receipt in one place.
+              batch. Find all of them here, with one account and one place to compare them.
             </p>
           </div>
           <ul className="flex flex-wrap gap-2" aria-label="Pros a new café might hire">
@@ -297,7 +297,7 @@ export default function HomePage() {
             <BadgeCheck className="size-6" aria-hidden />
             <h2 className="text-display mt-4 text-4xl sm:text-5xl">Grow your business.</h2>
             <p className="mt-3 max-w-sm text-white/80">
-              Free to join. No paying for leads or to quote: you only pay commission when you earn.
+              Free for the launch. No commission, no lead fees and no paying to quote.
             </p>
             <Button
               size="lg"

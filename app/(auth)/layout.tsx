@@ -17,7 +17,7 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
           Booked for Saturday, 10am
         </ChatTag>
         <div className="absolute inset-x-0 bottom-0 p-10 text-white">
-          <p className="text-display max-w-md text-4xl">Good work, found locally, paid safely.</p>
+          <p className="text-display max-w-md text-4xl">Good people, found locally, hired directly.</p>
           <p className="mt-3 text-white/75">Doncaster · Sheffield · Manchester</p>
         </div>
       </div>

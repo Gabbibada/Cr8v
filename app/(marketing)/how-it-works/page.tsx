@@ -7,7 +7,8 @@ import { Reveal } from "@/components/marketing/reveal";
 
 export const metadata: Metadata = {
   title: "How it works",
-  description: "Book a slot, buy a package or post a job for quotes. Your payment is held until the work is done.",
+  description:
+    "Book a slot, choose a package or post a job for quotes, then deal with your pro directly. Free for the launch.",
 };
 
 const STEPS = [
@@ -20,12 +21,12 @@ const STEPS = [
     body: "Book a slot, buy a package, or compare quotes side by side. See reviews, portfolios and verified badges before you decide.",
   },
   {
-    title: "Pay safely.",
-    body: "Your payment is held, not handed over. Big jobs are split into stages, so you only fund the next bit when you're happy with the last.",
+    title: "Agree the details.",
+    body: "Settle the price, the dates and how you'll pay with your pro. You pay them directly: we don't handle the money or take a cut.",
   },
   {
     title: "Confirm and review.",
-    body: "When the work's done, confirm it and the pro is paid. Then you both leave a review.",
+    body: "When the work's done, you both confirm it. Then you each leave a review.",
   },
 ];
 
