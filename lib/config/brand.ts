@@ -4,5 +4,5 @@ export const brand = {
   name: "Cr8v",
   tagline: "Skilled people for every job.",
   description:
-    "Hire trusted tradespeople, stylists and creatives. Compare quotes, book in minutes and pay safely: your money is held until the work is done.",
+    "Meet trusted tradespeople, stylists and creatives. Compare quotes, choose who's right and deal with them directly. Free for the launch.",
 } as const;

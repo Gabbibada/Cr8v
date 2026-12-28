@@ -11,7 +11,7 @@ import { Reveal } from "@/components/marketing/reveal";
 export const metadata: Metadata = {
   title: "For pros",
   description:
-    "Free to join, no paying to quote. Founding Pros pay 0% commission for 6 months in Doncaster, Sheffield and Manchester.",
+    "Free for the launch: no commission, no lead fees, no paying to quote. Become a Founding Pro in Doncaster, Sheffield or Manchester.",
 };
 
 const REASONS = [
@@ -20,8 +20,8 @@ const REASONS = [
     body: "Every job takes a limited number of quotes, ranked by fit, not by who's fastest to the button. No race to the bottom.",
   },
   {
-    title: "Guaranteed payment.",
-    body: "The customer pays before you start. The money's held, and released to you when the work is confirmed, or automatically 5 days after you mark it delivered.",
+    title: "Keep all of it.",
+    body: "Customers pay you directly, on the terms you agree. We don't handle the money, and we don't take a cut.",
   },
   {
     title: "Better briefs.",
@@ -33,7 +33,7 @@ const REASONS = [
   },
   {
     title: "Run your business here.",
-    body: "Quotes, bookings, staged payments and earnings in one dashboard.",
+    body: "Quotes, bookings and job details in one dashboard.",
   },
   {
     title: "Writing help.",
@@ -42,7 +42,6 @@ const REASONS = [
 ];
 
 const PERKS = [
-  "0% commission for 6 months or your first £3,000",
   "A permanent Founding Pro badge",
   "Priority placement at launch",
   "A direct line to the team to shape what we build",
@@ -52,7 +51,7 @@ const STEPS = [
   { title: "Build your profile", body: "Add your photo, services, prices, portfolio and where you work." },
   { title: "Get verified", body: "A quick ID check, plus your insurance and trade cards if your work needs them." },
   { title: "Win work", body: "Quote on jobs that match you, sell packages, or open your diary for bookings." },
-  { title: "Get paid", body: "Payouts go straight to your bank after each job or stage." },
+  { title: "Do the job", body: "Agree the details, do the work and get paid directly by your customer." },
 ];
 
 export default function ProsPage() {
@@ -61,7 +60,7 @@ export default function ProsPage() {
       <PageHero
         eyebrow="For tradespeople, stylists, makers and creatives"
         title="More work. No lead fees."
-        lead="Free to join. You never pay to quote, list or receive a job. We only take a cut when you get paid."
+        lead="Free for the launch. You don't pay to join, list or quote, and we don't take a cut of what you earn."
       />
       <Reveal delay={300} className="-mt-4 flex flex-wrap justify-center gap-3 px-4">
         <Button size="lg" asChild>
@@ -98,10 +97,10 @@ export default function ProsPage() {
         </Reveal>
         <Reveal delay={120} className="bg-brand text-brand-foreground flex flex-col rounded-[2rem] p-8 sm:p-10">
           <Eyebrow className="text-brand-foreground/75">Founding Pro offer · limited places in each city</Eyebrow>
-          <h2 className="text-display mt-4 text-4xl sm:text-5xl">Be one of the first. Keep everything you earn.</h2>
+          <h2 className="text-display mt-4 text-4xl sm:text-5xl">Be one of the first. Stand out from day one.</h2>
           <p className="text-brand-foreground/85 mt-4">
-            Join in Doncaster, Sheffield or Manchester before we open to customers and you&apos;ll pay 0% commission for
-            your first 6 months, or on your first £3,000 earned, whichever comes first.
+            Join in Doncaster, Sheffield or Manchester before we open to customers, and you&apos;ll be on the platform,
+            with your badge, when the first jobs come in.
           </p>
           <ul className="mt-6 grid gap-2.5">
             {PERKS.map((perk) => (

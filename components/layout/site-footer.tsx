@@ -10,7 +10,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
     links: [
       { label: "How it works", href: "/how-it-works" },
       { label: "Categories", href: "/#categories" },
-      { label: "Payment protection", href: "/trust" },
+      { label: "Staying safe", href: "/trust" },
       { label: "Post a job", badge: "Soon" },
     ],
   },
@@ -19,7 +19,6 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
     links: [
       { label: "Become a pro", href: "/pros" },
       { label: "Founding Pro offer", href: "/pros#founding", badge: "New" },
-      { label: "Fees for pros", badge: "Soon" },
     ],
   },
   {

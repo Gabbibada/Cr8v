@@ -1,8 +1,19 @@
 # Project guide
 
 UK services marketplace (trades, home services, hair & beauty, van hire, creative & digital work).
-The product plan is `docs/BLUEPRINT.md`; decisions are in `docs/decisions/`. The product name is a
-placeholder — it lives only in `lib/config/brand.ts`.
+The product plan is `docs/BLUEPRINT.md`; decisions are in `docs/decisions/`. The product is called
+Cr8v; the name lives only in `lib/config/brand.ts`.
+
+## Launch model (decision 0002)
+
+- **Free for the launch.** No commission, service fees, lead fees or subscriptions for anyone.
+- **The platform takes no part in payments.** Cr8v is a marketplace where clients meet creatives and
+  other pros, and pros meet clients. They agree the price and pay each other directly.
+- **Don't build** payments, deposits, held funds, refunds, payouts, commission or Stripe. The old
+  design is parked in Appendix A of the blueprint and needs a new decision first.
+- **Prices are display-only** (rates, packages, quotes). Accepting a quote records an agreement.
+- **Copy must not promise** protected, held or guaranteed payment, or refunds. Say "free for the
+  launch", never "free forever".
 
 @AGENTS.md
 
@@ -33,7 +44,7 @@ Node 24 (`nvm use`). Docker must be running for the local database.
 - **AI:** all model calls go through `features/ai/run.ts#runStructured`. Register a per-user limit in
   `features/ai/limits.ts`, version prompts, and always keep a manual fallback when AI is unavailable.
   Model choices live in `features/ai/models.ts`.
-- **Money never moves from the client** (Stripe arrives in M4: server-only, webhook-driven, ledgered).
+- **No money moves through the app.** See the launch model above.
 
 ## Conventions
 
