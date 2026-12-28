@@ -9,7 +9,7 @@ import { createClient } from "@/lib/supabase/client";
 import { checkFiles, freeSlots, MAX_PHOTOS, PHOTO_BUCKET, type Photo } from "../photos";
 import { preparePhoto } from "./resize-photo";
 
-export function PhotoManager({ userId, photos }: { userId: string; photos: Photo[] }) {
+export function PhotoManager({ userId, photos, canAdd = true }: { userId: string; photos: Photo[]; canAdd?: boolean }) {
   const router = useRouter();
   const input = useRef<HTMLInputElement>(null);
   const [progress, setProgress] = useState<string | null>(null);
@@ -92,9 +92,11 @@ export function PhotoManager({ userId, photos }: { userId: string; photos: Photo
         }}
       />
       <div className="flex flex-wrap items-center gap-4">
-        <Button variant="outline" disabled={busy || slots.length === 0} onClick={() => input.current?.click()}>
-          <ImagePlus data-icon="inline-start" /> Add photos
-        </Button>
+        {canAdd && (
+          <Button variant="outline" disabled={busy || slots.length === 0} onClick={() => input.current?.click()}>
+            <ImagePlus data-icon="inline-start" /> Add photos
+          </Button>
+        )}
         <p role="status" className="text-muted-foreground text-sm">
           {progress ?? `${photos.length} of ${MAX_PHOTOS} photos. Up to 5 MB each.`}
         </p>

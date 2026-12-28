@@ -109,5 +109,6 @@ export async function reviewCreative(_prev: FormState, formData: FormData): Prom
   }
 
   revalidatePath("/admin");
+  revalidatePath("/creatives", "layout");
   return { saved: true };
 }

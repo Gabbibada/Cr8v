@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/field";
+import { brand } from "@/lib/config/brand";
 import { saveContactDetails } from "../actions";
 import { SaveStatus } from "./save-status";
 import { useFormAction } from "./use-form-action";
@@ -14,6 +15,10 @@ export function ContactForm({ contact }: { contact: Contact | null }) {
 
   return (
     <form {...formProps} className="grid gap-4">
+      <p className="text-muted-foreground text-sm">
+        Anyone signed in to {brand.name} can see these on your profile. Leave out anything you&apos;d rather keep
+        private.
+      </p>
       <Field
         id="phone"
         label="Phone"

@@ -91,6 +91,13 @@ export type Database = {
             referencedRelation: "creative_profiles";
             referencedColumns: ["user_id"];
           },
+          {
+            foreignKeyName: "creative_contacts_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: true;
+            referencedRelation: "public_creatives";
+            referencedColumns: ["id"];
+          },
         ];
       };
       creative_profiles: {
@@ -229,9 +236,39 @@ export type Database = {
       };
     };
     Views: {
-      [_ in never]: never;
+      public_creatives: {
+        Row: {
+          about: string;
+          approved_at: string | null;
+          display_name: string;
+          id: string;
+          location: string;
+          photos: Json | null;
+          search_text: string | null;
+          services: string[];
+          video_url: string | null;
+        };
+        ComputedFields: never;
+        Relationships: [
+          {
+            foreignKeyName: "creative_profiles_user_id_fkey";
+            columns: ["id"];
+            isOneToOne: true;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
     };
     Functions: {
+      get_creative_contact: {
+        Args: { p_creative_id: string };
+        Returns: {
+          email: string;
+          phone: string;
+          website: string;
+        }[];
+      };
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_approved_creative: { Args: Record<PropertyKey, never>; Returns: boolean };
       review_creative_profile: { Args: { p_approve: boolean; p_note?: string; p_user_id: string }; Returns: undefined };
